@@ -14,7 +14,7 @@
 ## Demo
 
 <p align="center">
-  <img src="./docs/demo.gif" alt="OpenStack Yoga 3D Architecture Simulator Demo" width="100%" />
+  <img src="./docs/demo-atomic.gif" alt="OpenStack Yoga 3D Architecture Simulator Demo" width="100%" />
 </p>
 
 ---
@@ -26,8 +26,8 @@
 - **Compute & Cinder:** `15` Cụm Compute HA (`550` nodes) và `14` node **Cinder lai (Hybrid)** (`.229`, `.40`, `.173`, ...).
 - **Storage Backend:** `3` Ceph MON (`.112–.114`, `ceph:v17`, 16 pool thực tế), `18` Ceph OSD (`.1–.18`), `2` Brocade SAN Directors (`.46`/`.49`) và `12` tủ Hitachi VSP E590H (`.52..74`).
 
-### Đồ họa hạt nhân nguyên tử (60 FPS)
-- **Mô hình trực quan:** Mỗi node hero/hybrid và bong bóng cụm hiển thị dạng **hạt nhân nguyên tử với 2 vòng quỹ đạo chéo và electron quay quanh** (node lai dùng vòng dày và 2 electron đối xứng).
+### Đồ họa nguyên tử (60 FPS)
+- **Mô hình trực quan:** Mỗi node hero/hybrid và bong bóng cụm hiển thị dạng **nguyên tử với 2 vòng quỹ đạo chéo và electron quay quanh** (node lai dùng vòng dày và 2 electron đối xứng).
 - **Tối ưu WebGL:** Gom toàn bộ quỹ đạo & electron vào **3 draw call `<instancedMesh>`** (`AtomicOrbitsInstanced.tsx`), hover cục bộ không re-render, nhãn GPU Sprite (`scale=1.5`), `<lineSegments>` và `InstancedMesh` cho 550+ worker.
 - **Auto-Camera thông minh:** Tự động căn giữa mô hình đang chạy vào khoảng trống giữa thẻ chú thích trái và bảng Flowchart phải.
 
