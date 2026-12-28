@@ -3,6 +3,7 @@ import { Canvas } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import { useTopologyStore } from '../store/useTopologyStore';
 import { useFlowStore } from '../store/useFlowStore';
+import { AtomicOrbitsInstanced } from './AtomicOrbitsInstanced';
 import { BubbleNode } from './BubbleNode';
 import { ClusterBubble } from './ClusterBubble';
 import { CameraRig } from './CameraRig';
@@ -52,10 +53,8 @@ function SceneContent() {
   const clusterScope = useTopologyStore((s) => s.clusterScope);
   const expandedGroups = useTopologyStore((s) => s.expandedGroups);
   const selectedNodeId = useTopologyStore((s) => s.selectedNodeId);
-  const hoveredNodeId = useTopologyStore((s) => s.hoveredNodeId);
   const searchQuery = useTopologyStore((s) => s.searchQuery);
   const selectNode = useTopologyStore((s) => s.selectNode);
-  const setHoveredNode = useTopologyStore((s) => s.setHoveredNode);
   const toggleGroupExpanded = useTopologyStore((s) => s.toggleGroupExpanded);
   const collapseGroup = useTopologyStore((s) => s.collapseGroup);
 
@@ -67,11 +66,6 @@ function SceneContent() {
   const handleSelectNode = useCallback(
     (id: string) => selectNode(id, true),
     [selectNode]
-  );
-
-  const handleHoverNode = useCallback(
-    (id: string | null) => setHoveredNode(id),
-    [setHoveredNode]
   );
 
   const activeActorIds = useMemo(() => {
@@ -155,26 +149,32 @@ function SceneContent() {
       <color attach="background" args={['#050814']} />
       <fog attach="fog" args={['#050814', 65, 145]} />
 
-      <ambientLight intensity={0.68} />
-      <hemisphereLight args={['#a5c8ff', '#1e1b4b', 0.55]} />
-      <directionalLight position={[22, 32, 30]} intensity={1.15} color="#e0f2fe" />
-      <pointLight position={[-18, -4, 18]} intensity={30} distance={60} color="#10b981" />
-      <pointLight position={[22, -6, 20]} intensity={34} distance={70} color="#e879f9" />
+      <ambientLight intensity={0.78} />
+      <hemisphereLight args={['#a5c8ff', '#1e1b4b', 0.65]} />
+      <directionalLight position={[22, 32, 30]} intensity={1.3} color="#e0f2fe" />
 
       <StarfieldBackdrop />
       <ZoneHulls />
       <ConnectionEdges />
+
+      {/* Batched GPU-Instanced atomic orbital rings & orbiting electrons (3 draw calls total!) */}
+      <AtomicOrbitsInstanced
+        heroNodes={heroNodes}
+        visibleGroups={visibleGroups}
+        activeActorIds={activeActorIds}
+        selectedNodeId={selectedNodeId}
+        searchMatchIds={searchMatchIds}
+        isFlowVisualActive={isFlowVisualActive}
+      />
 
       {/* Collapsed cluster mega-bubbles */}
       {visibleGroups.map((grp) => (
         <ClusterBubble
           key={grp.id}
           group={grp}
-          isHovered={hoveredNodeId === grp.id}
           isFlowActor={activeActorIds.has(grp.id)}
           isDimmed={isFlowVisualActive && !activeActorIds.has(grp.id)}
           onExpand={toggleGroupExpanded}
-          onHover={handleHoverNode}
         />
       ))}
 
@@ -207,12 +207,10 @@ function SceneContent() {
             key={node.id}
             node={node}
             isSelected={selectedNodeId === node.id}
-            isHovered={hoveredNodeId === node.id}
             isSearchMatch={isSearchMatch}
             isFlowActor={isFlowActor}
             isDimmed={isFlowVisualActive && !isFlowActor && !isSearchMatch}
             onSelect={handleSelectNode}
-            onHover={handleHoverNode}
           />
         );
       })}
@@ -221,12 +219,10 @@ function SceneContent() {
       <InstancedWorkerBubbles
         nodes={workerNodes}
         selectedNodeId={selectedNodeId}
-        hoveredNodeId={hoveredNodeId}
         activeActorIds={activeActorIds}
         searchMatchIds={searchMatchIds}
         isFlowVisualActive={isFlowVisualActive}
         onSelect={handleSelectNode}
-        onHover={handleHoverNode}
       />
 
       <FlowPacketAnimator />
@@ -242,7 +238,7 @@ export function TopologyCanvas() {
     <div className="w-full h-full relative">
       <Canvas
         camera={{ position: [6, 4.5, 62], fov: 44, near: 0.2, far: 240 }}
-        dpr={[1, 1.5]}
+        dpr={[1, 1.25]}
         gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
         onPointerMissed={() => selectNode(null, false)}
       >

@@ -6,7 +6,6 @@ import {
   ChevronDown,
   ChevronUp,
   Cpu,
-  Minimize2,
   Play,
   Terminal,
   X,
@@ -24,12 +23,7 @@ export function App() {
   const activeRightTab = useTopologyStore((s) => s.activeRightTab);
   const setActiveRightTab = useTopologyStore((s) => s.setActiveRightTab);
   const selectedNodeId = useTopologyStore((s) => s.selectedNodeId);
-  const viewMode = useTopologyStore((s) => s.viewMode);
-  const expandedGroups = useTopologyStore((s) => s.expandedGroups);
-  const collapseAllGroups = useTopologyStore((s) => s.collapseAllGroups);
   const setLeftHudInsetPx = useTopologyStore((s) => s.setLeftHudInsetPx);
-
-  const expandedCount = Object.values(expandedGroups).filter(Boolean).length;
 
   const isFlowVisualActive = useFlowStore((s) => s.isFlowVisualActive);
   const isCompleted = useFlowStore((s) => s.isCompleted);
@@ -206,16 +200,6 @@ export function App() {
                   Thử luồng Ceph
                 </button>
               </div>
-            )}
-
-            {viewMode === 'grouped' && expandedCount > 0 && (
-              <button
-                onClick={collapseAllGroups}
-                className="self-start flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-semibold bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/60 shadow-xl transition-colors"
-              >
-                <Minimize2 className="w-3.5 h-3.5" />
-                Thu gọn cụm đang bung ({expandedCount})
-              </button>
             )}
           </div>
 

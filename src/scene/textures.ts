@@ -6,7 +6,15 @@ export interface SpriteTextureEntry {
 }
 
 let cachedGlowTexture: THREE.CanvasTexture | null = null;
+let sharedMeasureCtx: CanvasRenderingContext2D | null = null;
 const labelCache = new Map<string, SpriteTextureEntry>();
+
+function getMeasureCtx(): CanvasRenderingContext2D {
+  if (!sharedMeasureCtx) {
+    sharedMeasureCtx = document.createElement('canvas').getContext('2d')!;
+  }
+  return sharedMeasureCtx;
+}
 
 export function getGlowTexture(): THREE.CanvasTexture {
   if (cachedGlowTexture) return cachedGlowTexture;
@@ -79,11 +87,11 @@ export function getNodeLabelTexture(opts: {
   const cached = labelCache.get(key);
   if (cached) return cached;
 
-  const scale = 2; // crisp retina canvas
+  const scale = 1.5; // crisp texture with ~44% less GPU memory & fill bandwidth
   const fontTitle = `600 ${16 * scale}px "JetBrains Mono", ui-monospace, monospace`;
   const fontBadge = `600 ${11 * scale}px Inter, system-ui, sans-serif`;
 
-  const measure = document.createElement('canvas').getContext('2d')!;
+  const measure = getMeasureCtx();
   measure.font = fontTitle;
   const titleTextW = measure.measureText(opts.title).width;
   const dotPad = opts.isHybrid ? 16 * scale : 0;
@@ -173,11 +181,11 @@ export function getClusterLabelTexture(opts: {
   const cached = labelCache.get(key);
   if (cached) return cached;
 
-  const scale = 2;
+  const scale = 1.5;
   const fontTitle = `700 ${17 * scale}px Inter, system-ui, sans-serif`;
   const fontIp = `500 ${12.5 * scale}px "JetBrains Mono", ui-monospace, monospace`;
 
-  const measure = document.createElement('canvas').getContext('2d')!;
+  const measure = getMeasureCtx();
   measure.font = fontTitle;
   const w1 = measure.measureText(opts.title).width;
   measure.font = fontIp;
@@ -226,11 +234,11 @@ export function getZoneHeaderTexture(opts: {
   const cached = labelCache.get(key);
   if (cached) return cached;
 
-  const scale = 2;
+  const scale = 1.5;
   const fontTitle = `700 ${15 * scale}px Inter, system-ui, sans-serif`;
   const fontSub = `500 ${11.5 * scale}px "JetBrains Mono", ui-monospace, monospace`;
 
-  const measure = document.createElement('canvas').getContext('2d')!;
+  const measure = getMeasureCtx();
   measure.font = fontTitle;
   const w1 = measure.measureText(opts.label).width;
   measure.font = fontSub;
@@ -278,9 +286,9 @@ export function getSimplePillTexture(text: string, borderColor = '#38bdf8'): Spr
   const cached = labelCache.get(key);
   if (cached) return cached;
 
-  const scale = 2;
+  const scale = 1.5;
   const font = `600 ${15 * scale}px "JetBrains Mono", ui-monospace, monospace`;
-  const measure = document.createElement('canvas').getContext('2d')!;
+  const measure = getMeasureCtx();
   measure.font = font;
   const tw = measure.measureText(text).width;
 

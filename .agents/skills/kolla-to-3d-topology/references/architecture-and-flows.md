@@ -29,12 +29,13 @@
 - Batch all edges per `NetworkPlane` into `<lineSegments>` (`src/scene/ConnectionEdges.tsx`) instead of individual Line2 meshes.
 - Render collapsed cluster swarms as a single `<points>` per cluster instead of nested sphere meshes.
 - Render expanded worker nodes (500+) via `<instancedMesh>` (`src/scene/InstancedWorkerBubbles.tsx`).
-- Reuse singleton geometries from `src/scene/geometries.ts` (`UNIT_ORBIT_RING`, `UNIT_ORBIT_RING_HYBRID`, `UNIT_ELECTRON_SPHERE`) and attach `raycast={NOOP_RAYCAST}` to halos, cores, orbital rings, electrons, lines, and labels.
-- **Atomic Nucleus + Orbiting Electrons (`BubbleNode.tsx`, `ClusterBubble.tsx`):**
-  - Render hero & hybrid nodes as glowing nuclei surrounded by **2 crossed orbital rings** with orbiting electron spheres + tiny additive glow sprites.
+- Reuse singleton geometries from `src/scene/geometries.ts` (`UNIT_SPHERE_OUTER`, `UNIT_SPHERE_CORE`, `UNIT_SPHERE_WORKER`, `UNIT_SPHERE_WORKER_CORE`, `UNIT_ORBIT_RING`, `UNIT_ORBIT_RING_HYBRID`, `UNIT_ELECTRON_SPHERE`) and attach `raycast={NOOP_RAYCAST}` to halos, cores, orbital rings, electrons, lines, and labels.
+- **GPU-Instanced Atomic Nucleus + Orbiting Electrons (`AtomicOrbitsInstanced.tsx`, `BubbleNode.tsx`, `ClusterBubble.tsx`):**
+  - Batch ALL orbital rings & orbiting electrons across hero nodes, hybrid nodes, and collapsed clusters into just **3 `<instancedMesh>` draw calls** (`normalRings`, `hybridRings`, `electrons`) driven by **1 single zero-allocation `useFrame` loop** (eliminating ~370 individual meshes/sprites and ~62 separate animation loops).
   - Hybrid nodes use bold `UNIT_ORBIT_RING_HYBRID`, `secondaryColor` on ring B, and **2 opposing electrons** on ring A.
-  - Drive electron spin (opposite directions, speeding up when `isFlowActor`) and gentle orbital precession directly inside `useFrame` with **zero allocations and zero React re-renders**.
-  - Upgrade collapsed `ClusterBubble.tsx` rings to dual crossed atomic orbital tracks with orbiting electrons while keeping the inner member swarm as a single `<points>` draw call.
+  - Drive electron spin (opposite directions, speeding up when `isFlowActor`) and gentle orbital precession using hoisted scratch `Matrix4`/`Quaternion`/`Euler`/`Vector3`.
+  - Keep hover state local (`hoveredRef` in `BubbleNode.tsx`/`ClusterBubble.tsx`, local `hoveredIdx` only for the single IP pill in `InstancedWorkerBubbles.tsx`) so pointer motion causes **zero** `SceneContent` re-renders.
+  - Keep lighting lightweight (ambient + hemisphere + directional; no per-pixel `pointLight` loops), cap `<Canvas dpr={[1, 1.25]}>`, reuse a single measurement canvas context at `scale=1.5` in `src/scene/textures.ts`, and tighten halo overdraw scales (`2.7x`/`2.6x`).
 - Dispose dynamically generated `THREE.BufferGeometry` objects on cleanup.
 - Cap canvas `dpr={[1, 1.5]}` and set `powerPreference: 'high-performance'`.
 

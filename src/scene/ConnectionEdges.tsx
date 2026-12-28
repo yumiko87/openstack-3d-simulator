@@ -14,7 +14,7 @@ interface PlaneBatch {
   opacity: number;
 }
 
-const SEGMENTS_PER_CURVE = 14;
+const SEGMENTS_PER_CURVE = 10;
 
 /**
  * Batches all visible edges per NetworkPlane into native Three.js <lineSegments>

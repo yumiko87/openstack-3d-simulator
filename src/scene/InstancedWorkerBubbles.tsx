@@ -1,39 +1,41 @@
-import { memo, useEffect, useMemo, useRef } from 'react';
+import { memo, useEffect, useMemo, useRef, useState } from 'react';
 import * as THREE from 'three';
 import type { TopologyNode } from '../domain/types';
-import { NOOP_RAYCAST } from './geometries';
+import {
+  NOOP_RAYCAST,
+  UNIT_SPHERE_WORKER,
+  UNIT_SPHERE_WORKER_CORE,
+} from './geometries';
 import { getSimplePillTexture } from './textures';
 
 interface InstancedWorkerBubblesProps {
   nodes: TopologyNode[];
   selectedNodeId: string | null;
-  hoveredNodeId: string | null;
   activeActorIds: Set<string>;
   searchMatchIds: Set<string>;
   isFlowVisualActive: boolean;
   onSelect: (id: string) => void;
-  onHover: (id: string | null) => void;
 }
 
+const _dummy = new THREE.Object3D();
+const _tempColor = new THREE.Color();
+
 /**
- * High-performance InstancedMesh renderer for hundreds of bulk worker nodes (up to ~550+ IPs)
- * with GPU sprite labels on hover/select/match (zero DOM overlays).
+ * High-performance InstancedMesh renderer for hundreds of bulk worker nodes (up to ~550+ IPs).
+ * Hover state is kept local strictly to show one IP pill sprite — it NEVER triggers
+ * a full 550-node matrix/color buffer rebuild or parent SceneContent re-render.
  */
 export const InstancedWorkerBubbles = memo(function InstancedWorkerBubbles({
   nodes,
   selectedNodeId,
-  hoveredNodeId,
   activeActorIds,
   searchMatchIds,
   isFlowVisualActive,
   onSelect,
-  onHover,
 }: InstancedWorkerBubblesProps) {
   const outerRef = useRef<THREE.InstancedMesh>(null);
   const coreRef = useRef<THREE.InstancedMesh>(null);
-
-  const dummy = useMemo(() => new THREE.Object3D(), []);
-  const tempColor = useMemo(() => new THREE.Color(), []);
+  const [hoveredIdx, setHoveredIdx] = useState<number | null>(null);
 
   useEffect(() => {
     const outer = outerRef.current;
@@ -43,62 +45,58 @@ export const InstancedWorkerBubbles = memo(function InstancedWorkerBubbles({
     nodes.forEach((node, idx) => {
       const isHighlighted =
         node.id === selectedNodeId ||
-        node.id === hoveredNodeId ||
         activeActorIds.has(node.id) ||
         searchMatchIds.has(node.id);
       const isDimmed = isFlowVisualActive && !isHighlighted;
 
       const scale = node.radius * (isHighlighted ? 1.55 : isDimmed ? 0.72 : 1.0);
-      dummy.position.set(node.position.x, node.position.y, node.position.z);
-      dummy.scale.setScalar(scale);
-      dummy.updateMatrix();
-      outer.setMatrixAt(idx, dummy.matrix);
+      _dummy.position.set(node.position.x, node.position.y, node.position.z);
+      _dummy.scale.setScalar(scale);
+      _dummy.updateMatrix();
+      outer.setMatrixAt(idx, _dummy.matrix);
 
-      dummy.scale.setScalar(scale * 0.44);
-      dummy.updateMatrix();
-      core.setMatrixAt(idx, dummy.matrix);
+      _dummy.scale.setScalar(scale * 0.44);
+      _dummy.updateMatrix();
+      core.setMatrixAt(idx, _dummy.matrix);
 
-      tempColor.set(isHighlighted ? '#ffffff' : node.color);
-      if (isDimmed) tempColor.multiplyScalar(0.28);
-      outer.setColorAt(idx, tempColor);
+      _tempColor.set(isHighlighted ? '#ffffff' : node.color);
+      if (isDimmed) _tempColor.multiplyScalar(0.28);
+      outer.setColorAt(idx, _tempColor);
 
-      tempColor.set(isHighlighted ? '#38bdf8' : node.color);
-      if (isDimmed) tempColor.multiplyScalar(0.25);
-      core.setColorAt(idx, tempColor);
+      _tempColor.set(isHighlighted ? '#38bdf8' : node.color);
+      if (isDimmed) _tempColor.multiplyScalar(0.25);
+      core.setColorAt(idx, _tempColor);
     });
 
     outer.instanceMatrix.needsUpdate = true;
     core.instanceMatrix.needsUpdate = true;
     if (outer.instanceColor) outer.instanceColor.needsUpdate = true;
     if (core.instanceColor) core.instanceColor.needsUpdate = true;
-  }, [
-    nodes,
-    selectedNodeId,
-    hoveredNodeId,
-    activeActorIds,
-    searchMatchIds,
-    isFlowVisualActive,
-    dummy,
-    tempColor,
-  ]);
+  }, [nodes, selectedNodeId, activeActorIds, searchMatchIds, isFlowVisualActive]);
 
-  const labelNodes = useMemo(
-    () =>
-      nodes
-        .filter(
-          (n) =>
-            n.id === selectedNodeId ||
-            n.id === hoveredNodeId ||
-            activeActorIds.has(n.id) ||
-            searchMatchIds.has(n.id)
-        )
-        .slice(0, 12)
-        .map((n) => ({
-          node: n,
-          entry: getSimplePillTexture(n.ip, n.id === selectedNodeId ? '#67e8f9' : n.color),
-        })),
-    [nodes, selectedNodeId, hoveredNodeId, activeActorIds, searchMatchIds]
-  );
+  const labelNodes = useMemo(() => {
+    const picked: TopologyNode[] = [];
+    const seen = new Set<string>();
+    const add = (n: TopologyNode) => {
+      if (seen.has(n.id) || picked.length >= 12) return;
+      seen.add(n.id);
+      picked.push(n);
+    };
+    if (hoveredIdx !== null && nodes[hoveredIdx]) add(nodes[hoveredIdx]);
+    for (const n of nodes) {
+      if (
+        n.id === selectedNodeId ||
+        activeActorIds.has(n.id) ||
+        searchMatchIds.has(n.id)
+      ) {
+        add(n);
+      }
+    }
+    return picked.map((n) => ({
+      node: n,
+      entry: getSimplePillTexture(n.ip, n.id === selectedNodeId ? '#67e8f9' : n.color),
+    }));
+  }, [nodes, hoveredIdx, selectedNodeId, activeActorIds, searchMatchIds]);
 
   if (nodes.length === 0) return null;
 
@@ -107,7 +105,7 @@ export const InstancedWorkerBubbles = memo(function InstancedWorkerBubbles({
       <instancedMesh
         key={`outer-${nodes.length}`}
         ref={outerRef}
-        args={[undefined, undefined, nodes.length]}
+        args={[UNIT_SPHERE_WORKER, undefined, nodes.length]}
         onClick={(e) => {
           e.stopPropagation();
           if (e.instanceId !== undefined && nodes[e.instanceId]) {
@@ -117,32 +115,24 @@ export const InstancedWorkerBubbles = memo(function InstancedWorkerBubbles({
         onPointerOver={(e) => {
           e.stopPropagation();
           if (e.instanceId !== undefined && nodes[e.instanceId]) {
-            onHover(nodes[e.instanceId].id);
+            setHoveredIdx(e.instanceId);
             document.body.style.cursor = 'pointer';
           }
         }}
         onPointerOut={() => {
-          onHover(null);
+          setHoveredIdx(null);
           document.body.style.cursor = 'default';
         }}
       >
-        <sphereGeometry args={[1, 10, 10]} />
-        <meshStandardMaterial
-          transparent
-          opacity={0.44}
-          roughness={0.22}
-          metalness={0.12}
-          depthWrite={false}
-        />
+        <meshLambertMaterial transparent opacity={0.44} depthWrite={false} />
       </instancedMesh>
 
       <instancedMesh
         key={`core-${nodes.length}`}
         ref={coreRef}
-        args={[undefined, undefined, nodes.length]}
+        args={[UNIT_SPHERE_WORKER_CORE, undefined, nodes.length]}
         raycast={NOOP_RAYCAST}
       >
-        <sphereGeometry args={[1, 8, 8]} />
         <meshBasicMaterial transparent opacity={0.9} />
       </instancedMesh>
 
