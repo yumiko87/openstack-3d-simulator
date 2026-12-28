@@ -183,3 +183,9 @@ npx tsx .agents/skills/kolla-to-3d-topology/scripts/ingest-kolla.ts --info-only 
 - Trước khi đưa mã nguồn lên cộng đồng, thư mục dữ liệu gốc `kolla/` đã được xóa khỏi project và chặn trong `.gitignore`.
 - Mọi bản cấu hình trong `src/data/configs/` chỉ phục vụ mô phỏng cấu trúc và đã ẩn toàn bộ thông tin xác thực (`***`).
 - Phát hành theo giấy phép **[MIT License](./LICENSE)** — Copyright © 2026 `yumiko87`.
+
+---
+
+<p align="center">
+  Copyright &copy; 2026 <a href="https://github.com/yumiko87"><strong>yumiko87</strong></a> &middot; Released under the <a href="./LICENSE">MIT License</a>.
+</p>

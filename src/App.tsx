@@ -258,6 +258,37 @@ export function App() {
           </div>
         </aside>
       </div>
+
+      {/* Standard web copyright footer */}
+      <footer className="shrink-0 h-7 px-3.5 border-t border-blue-400/15 bg-[#050814]/95 text-[11px] text-slate-400 flex items-center justify-between gap-3 z-30">
+        <div className="flex items-center gap-2 min-w-0 truncate">
+          <span className="text-slate-300 font-medium truncate">
+            OpenStack Yoga 3D Architecture Simulator
+          </span>
+          <span className="text-slate-600" aria-hidden="true">·</span>
+          <a
+            href="https://github.com/yumiko87/openstack-3d-simulator/blob/main/LICENSE"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hover:text-cyan-300 transition-colors shrink-0"
+          >
+            MIT License
+          </a>
+        </div>
+        <div className="flex items-center gap-1.5 shrink-0">
+          <span>Copyright &copy; 2026</span>
+          <a
+            href="https://github.com/yumiko87"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-semibold text-cyan-300 hover:text-cyan-200 transition-colors"
+          >
+            yumiko87
+          </a>
+          <span className="text-slate-600" aria-hidden="true">·</span>
+          <span className="hidden sm:inline text-slate-400">Open Source (MIT)</span>
+        </div>
+      </footer>
     </div>
   );
 }
