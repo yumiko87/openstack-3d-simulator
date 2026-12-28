@@ -1,0 +1,25 @@
+# Dependencies & Build
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Raw Kolla-Ansible backups & secrets (NEVER commit)
+kolla/
+passwords.yml
+*.pem
+*.key
+*.crt
+*.keyring
+.env
+.env.*
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/

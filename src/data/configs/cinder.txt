@@ -1,0 +1,44 @@
+[HLC9406C08.E590H.CLOUD.SAN01]
+volume_driver = cinder.volume.drivers.hitachi.hbsd_fc.HBSDFCDriver
+volume_backend_name = HLC9406C08.E590H.CLOUD.SAN01
+san_ip = 10.207.162.52
+san_api_port = 23451
+san_login = vt_admin
+san_password =
+hitachi_storage_id = 934000642538
+hitachi_snap_pool = 0
+hitachi_pool = 1
+hitachi_target_ports = CL1-A,CL2-A,CL3-A,CL4-A,CL5-A,CL6-A,CL7-A,CL8-A
+hitachi_group_create = True
+hitachi_rest_disable_io_wait = True
+use_multipath_for_image_xfer = True
+hitachi_zoning_request = True
+image_volume_cache_enabled = True
+
+[fc-zone-manager]
+zone_driver = cinder.zonemanager.drivers.brocade.brcd_fc_zone_driver.BrcdFCZoneDriver
+fc_san_lookup_service = cinder.zonemanager.drivers.brocade.brcd_fc_san_lookup_service.BrcdFCSanLookupService
+fc_fabric_names = HLC_SANDirector01,HLC_SANDirector02
+zoning_policy = initiator-target
+brcd_sb_connector = HTTP
+enable_unsupported_driver = True
+
+[HLC_SANDirector01]
+fc_fabric_address = 10.205.14.46
+fc_fabric_user = admin
+fc_fabric_password =
+fc_fabric_port = 22
+zone_activate = True
+zone_name_prefix = openstack_director01_
+zoning_policy = initiator-target
+fc_southbound_protocol = SSH
+
+[HLC_SANDirector02]
+fc_fabric_address = 10.205.14.49
+fc_fabric_user = admin
+fc_fabric_password =
+fc_fabric_port = 22
+zone_activate = True
+zone_name_prefix = openstack_director02_
+zoning_policy = initiator-target
+fc_southbound_protocol = SSH

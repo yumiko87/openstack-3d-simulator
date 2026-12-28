@@ -1,0 +1,1413 @@
+[all:vars]
+ansible_connection=ssh
+ansible_ssh_port=22
+ansible_ssh_user=vt_admin
+ansible_become=true
+ansible_become_method=su
+network_interface=bond0.2601
+api_interface=bond0.2601
+external_interface=bond0.2021
+
+# These initial groups are the only groups required to be modified. The
+# additional groups are for more control of the environment.
+[control]
+# These hostname must be resolvable from your deployment host
+10.211.112.1   ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.112.4   ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.112.7   ansible_ssh_pass='***' ansible_become_pass='***'
+
+[cluster]
+10.211.112.2   ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.112.5   ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.112.10  ansible_ssh_pass='***' ansible_become_pass='***'
+
+# The above can also be specified as follows:
+#control[01:03]     ansible_user=kolla
+
+# The network nodes are where your l3-agent and loadbalancers will run
+# This can be the same as a host in the control group
+[network]
+10.211.112.3   ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.112.8   ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.112.11  ansible_ssh_pass='***' ansible_become_pass='***'
+
+[compute:children]
+HLC-YOGA02-CEPH01-VTT
+HLC-YOGA02-CEPH02-VTT
+HLC-YOGA02-CEPH03-VTCC
+HLC-YOGA02-SAN01-VTT
+HLC-YOGA02-SAN02-VTT
+HLC-YOGA02-SAN03-VTT
+HLC-YOGA02-SAN04-VTT
+HLC-YOGA02-SAN05-VTT
+HLC-YOGA02-SAN06-VTN
+HLC-YOGA02-SAN07-VTN
+HLC-YOGA02-SAN08-VTN
+HLC-YOGA02-SAN09-VTN
+HLC-YOGA02-SAN10-VTN
+HLC-YOGA02-SAN11-VTN
+HLC-YOGA02-SAN12-VTN
+
+[HLC-YOGA02-CEPH01-VTT]
+10.211.113.229 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.113.230 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.113.231 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.113.232 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.113.233 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.113.234 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.113.235 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.113.236 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.113.237 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.113.238 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.113.239 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.113.240 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.113.241 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.113.242 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.113.243 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.113.244 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.113.245 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.113.246 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.113.247 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.113.248 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.113.249 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.1   ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.2   ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.3   ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.4   ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.5   ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.6   ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.7   ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.8   ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.9   ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+
+[HLC-YOGA02-CEPH02-VTT]
+10.211.114.10  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.11  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.12  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.13  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.14  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.15  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.16  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.17  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.18  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.19  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.20  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.21  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.22  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.23  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.24  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.25  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.26  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.27  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.28  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.29  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.30  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.31  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.32  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.33  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.34  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.35  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.36  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.37  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.38  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.39  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+
+[HLC-YOGA02-CEPH03-VTCC]
+10.211.114.40 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.41 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.42 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.43 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.44 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.45 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.46 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.47 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.48 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.49 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.50 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.51 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.52 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.53 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.54 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.55 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.56 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.57 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.58 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.59 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.60 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.61 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.62 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.63 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.64 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.65 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.66 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+10.211.114.67 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='no'
+
+[HLC-YOGA02-SAN01-VTT]
+10.211.112.173 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.174 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.175 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.176 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.177 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.178 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.179 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.180 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.181 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.182 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.183 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.184 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.185 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.186 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.187 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.188 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.189 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.190 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.191 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.192 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.193 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.194 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.195 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.196 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.197 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.198 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.199 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.200 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.201 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.202 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.203 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.204 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.205 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.206 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.207 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.208 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.209 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.210 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+
+[HLC-YOGA02-SAN02-VTT]
+10.211.112.212 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.213 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.214 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.215 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.216 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.217 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.218 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.219 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.220 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.221 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.222 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.223 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.224 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.225 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.226 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.227 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.228 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.229 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.230 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.231 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.232 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.233 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.234 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.235 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.236 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.237 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.238 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.239 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.240 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.241 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.242 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.243 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.244 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.245 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.246 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.247 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.248 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.249 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+
+[HLC-YOGA02-SAN03-VTT]
+10.211.113.3   ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.4   ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.5   ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.6   ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.7   ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.8   ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.9   ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.10  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.11  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.12  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.13  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.14  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.15  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.16  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.17  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.18  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.19  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.20  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.21  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.22  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.23  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.24  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.25  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.26  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.27  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.28  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.29  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.30  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.31  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.32  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.33  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.34  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.35  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.36  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.37  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.38  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.39  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.40  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+
+[HLC-YOGA02-SAN04-VTT]
+10.211.113.110 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.111 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.112 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.113 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.114 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.115 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.116 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.117 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.118 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.119 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.120 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.121 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.122 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.123 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.124 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.125 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.126 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.127 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.128 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.129 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.130 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.131 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.132 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.133 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.134 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.135 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.136 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.137 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.138 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.139 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.140 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.141 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.142 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.143 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.144 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.145 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.146 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.147 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+
+[HLC-YOGA02-SAN05-VTT]
+10.211.113.77  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.78  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.79  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.80  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.81  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.82  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.83  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.84  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.85  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.86  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.87  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.88  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.89  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.90  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.91  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.92  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.93  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.94  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.95  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.96  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.97  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.98  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.99  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.100 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.101 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.102 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.103 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.104 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.105 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.106 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.107 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.108 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.109 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+
+[HLC-YOGA02-SAN06-VTN]
+10.211.112.13  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.14  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.15  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.16  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.17  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.18  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.19  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.20  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.21  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.22  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.23  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.24  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.25  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.26  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.27  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.28  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.29  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.30  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.31  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.32  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.33  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.34  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.35  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.36  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.37  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.38  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.39  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.40  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.41  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.42  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.43  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.44  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.45  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.46  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.47  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.48  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.49  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.50  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.51  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.52  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+
+[HLC-YOGA02-SAN07-VTN]
+10.211.112.53  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.54  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.55  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.56  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.57  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.58  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.59  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.60  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.61  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.62  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.63  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.64  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.65  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.66  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.67  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.68  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.69  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.70  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.71  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.72  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'  
+10.211.112.73  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.74  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.75  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.76  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.77  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.78  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.79  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.80  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.81  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.82  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.83  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.84  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.85  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.86  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.87  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.88  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.89  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.90  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.91  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.92  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+
+[HLC-YOGA02-SAN08-VTN]
+10.211.112.133 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.134 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.135 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.136 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.137 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.138 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.139 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.140 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.141 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.142 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.143 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.144 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.145 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.146 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.147 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.148 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.149 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.150 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.151 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.152 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.153 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.154 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.155 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.156 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.157 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.158 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.159 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.160 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.161 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.162 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.163 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.164 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.165 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.166 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.167 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.168 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.169 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.170 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.171 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.172 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+
+[HLC-YOGA02-SAN09-VTN]
+10.211.112.93  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.94  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.95  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.96  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.97  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.98  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.99  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.100 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.101 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.102 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.103 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.104 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.105 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.106 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.107 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.108 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.109 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.110 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.111 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.112 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.113 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.114 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.115 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.116 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.117 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.118 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.119 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.120 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.121 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.122 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.123 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.124 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.125 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.126 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.127 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.128 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.129 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.130 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.131 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.112.132 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+
+[HLC-YOGA02-SAN10-VTN]
+10.211.113.190 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.191 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.192 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.193 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.194 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.195 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.196 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.197 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.198 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.199 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.200 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.201 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.202 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.203 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.204 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.205 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.206 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.207 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.208 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.209 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.210 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.211 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.212 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.213 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.214 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.215 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.216 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.217 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.218 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.219 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.220 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.221 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.222 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.223 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.224 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.225 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.226 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.227 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.228 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+
+[HLC-YOGA02-SAN11-VTN]
+10.211.113.151 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.152 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.153 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.154 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.155 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.156 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.157 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.158 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.159 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.160 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.161 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.162 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.163 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.164 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.165 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.166 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.167 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.168 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.169 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.170 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.171 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.172 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.173 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.174 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.175 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.176 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.177 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.178 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.179 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.180 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.181 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.182 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.183 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.184 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.185 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.186 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.187 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.188 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.189 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+
+[HLC-YOGA02-SAN12-VTN]
+10.211.113.41  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.42  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.43  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.44  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.45  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.46  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.47  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.48  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.49  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.50  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.51  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.52  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.53  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.54  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.55  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.56  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.57  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.58  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.59  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.60  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.61  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.62  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.63  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.64  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.65  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.66  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.67  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.68  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.69  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.70  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.71  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.72  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.73  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.74  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.75  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.76  ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.148 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.149 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+10.211.113.150 ansible_ssh_pass='***' ansible_become_pass='***' enable_multipathd='yes'
+
+[monitoring]
+10.211.112.6   ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.112.9   ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.112.12  ansible_ssh_pass='***' ansible_become_pass='***'
+
+[storage]
+10.211.112.173  ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.112.212 ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.113.3   ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.113.110 ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.113.77  ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.112.13  ansible_ssh_pass='***' ansible_become_pass='***'  
+10.211.112.53  ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.112.134 ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.112.93  ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.113.190 ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.113.151 ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.113.41  ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.113.229 ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.114.40 ansible_ssh_pass='***' ansible_become_pass='***'
+
+[glance]
+10.211.112.1   ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.112.4   ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.112.7   ansible_ssh_pass='***' ansible_become_pass='***'
+
+[elasticsearch]
+10.211.112.6   ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.112.9   ansible_ssh_pass='***' ansible_become_pass='***' 
+10.211.112.12  ansible_ssh_pass='***' ansible_become_pass='***'
+
+# Multipathd
+[multipathd:children]
+HLC-YOGA02-SAN01-VTT
+HLC-YOGA02-SAN02-VTT
+HLC-YOGA02-SAN03-VTT
+HLC-YOGA02-SAN04-VTT
+HLC-YOGA02-SAN05-VTT
+HLC-YOGA02-SAN06-VTN
+HLC-YOGA02-SAN07-VTN
+HLC-YOGA02-SAN08-VTN
+HLC-YOGA02-SAN09-VTN
+HLC-YOGA02-SAN10-VTN
+HLC-YOGA02-SAN11-VTN
+HLC-YOGA02-SAN12-VTN
+
+[elastalert]
+10.211.112.6   ansible_ssh_pass='***' ansible_become_pass='***'
+10.211.112.9   ansible_ssh_pass='***' ansible_become_pass='***' 
+10.211.112.12  ansible_ssh_pass='***' ansible_become_pass='***'
+
+# You can explicitly specify which hosts run each project by updating the
+# groups in the sections below. Common services are grouped together.
+
+[common:children]
+control
+cluster
+network
+compute
+storage
+monitoring
+#external-ceph-mon
+#external-ceph-osd
+
+[deployment]
+localhost       ansible_connection=local
+
+[manila-share]
+
+[manila-data]
+
+[baremetal]
+
+[tls-backend:children]
+control
+
+[collectd:children]
+compute
+
+[grafana:children]
+monitoring
+
+[etcd:children]
+control
+
+[influxdb:children]
+monitoring
+
+[prometheus:children]
+monitoring
+
+[prometheus_server:children]
+monitoring
+
+[kafka:children]
+control
+
+[kibana:children]
+control
+
+[telegraf:children]
+compute
+control
+monitoring
+network
+storage
+
+[hacluster:children]
+cluster
+
+[hacluster-remote:children]
+compute
+
+[loadbalancer:children]
+cluster
+
+[mariadb:children]
+cluster
+
+[rabbitmq:children]
+cluster
+
+[outward-rabbitmq:children]
+control
+
+[qdrouterd:children]
+control
+
+[monasca-agent:children]
+compute
+control
+monitoring
+network
+storage
+
+[monasca:children]
+monitoring
+
+[storm:children]
+monitoring
+
+[keystone:children]
+control
+
+[nova:children]
+control
+
+[neutron:children]
+network
+
+[openvswitch:children]
+network
+compute
+
+[cinder:children]
+control
+
+[cloudkitty:children]
+control
+
+[freezer:children]
+control
+
+[memcached:children]
+control
+
+[horizon:children]
+control
+
+[swift:children]
+control
+
+[barbican:children]
+control
+
+[heat:children]
+control
+
+[murano:children]
+control
+
+[solum:children]
+control
+
+[ironic:children]
+control
+
+[magnum:children]
+control
+
+[sahara:children]
+control
+
+[mistral:children]
+control
+
+[manila:children]
+control
+
+[ceilometer:children]
+control
+
+[aodh:children]
+control
+
+[cyborg:children]
+control
+compute
+
+[gnocchi:children]
+control
+
+[tacker:children]
+control
+
+[trove:children]
+control
+
+[senlin:children]
+control
+
+[vitrage:children]
+control
+
+[watcher:children]
+control
+
+[octavia:children]
+control
+
+[designate:children]
+control
+
+[placement:children]
+control
+
+[bifrost:children]
+deployment
+
+[zookeeper:children]
+control
+
+[zun:children]
+control
+
+[skydive:children]
+monitoring
+
+[redis:children]
+control
+
+[blazar:children]
+control
+
+# Additional control implemented here. These groups allow you to control which
+# services run on which hosts at a per-service level.
+#
+# Word of caution: Some services are required to run on the same host to
+# function appropriately. For example, neutron-metadata-agent must run on the
+# same host as the l3-agent and (depending on configuration) the dhcp-agent.
+
+# Common
+[cron:children]
+common
+
+[fluentd:children]
+common
+
+[kolla-logs:children]
+common
+
+[kolla-toolbox:children]
+common
+
+# Elasticsearch Curator
+[elasticsearch-curator:children]
+elasticsearch
+
+# Glance
+[glance-api:children]
+glance
+
+# Nova
+[nova-api:children]
+nova
+
+[nova-conductor:children]
+nova
+
+[nova-super-conductor:children]
+nova
+
+[nova-novncproxy:children]
+nova
+
+[nova-scheduler:children]
+nova
+
+[nova-spicehtml5proxy:children]
+nova
+
+[nova-compute-ironic:children]
+nova
+
+[nova-serialproxy:children]
+nova
+
+# Neutron
+[neutron-server:children]
+control
+
+[neutron-dhcp-agent:children]
+neutron
+
+[neutron-l3-agent:children]
+neutron
+
+[neutron-metadata-agent:children]
+neutron
+
+[neutron-ovn-metadata-agent:children]
+compute
+network
+
+[neutron-bgp-dragent:children]
+neutron
+
+[neutron-infoblox-ipam-agent:children]
+neutron
+
+[neutron-metering-agent:children]
+neutron
+
+[ironic-neutron-agent:children]
+neutron
+
+# Cinder
+[cinder-api:children]
+cinder
+
+[cinder-backup]
+10.211.113.229 ansible_ssh_pass='***' ansible_become_pass='***'
+
+[cinder-scheduler:children]
+cinder
+
+[cinder-volume:children]
+storage
+
+# Cloudkitty
+[cloudkitty-api:children]
+cloudkitty
+
+[cloudkitty-processor:children]
+cloudkitty
+
+# Freezer
+[freezer-api:children]
+freezer
+
+[freezer-scheduler:children]
+freezer
+
+# iSCSI
+[iscsid:children]
+compute
+storage
+ironic
+
+[tgtd:children]
+storage
+
+# Manila
+[manila-api:children]
+manila
+
+[manila-scheduler:children]
+manila
+
+#[manila-share:children]
+#network
+
+#[manila-data:children]
+#manila
+
+# Swift
+[swift-proxy-server:children]
+swift
+
+[swift-account-server:children]
+storage
+
+[swift-container-server:children]
+storage
+
+[swift-object-server:children]
+storage
+
+# Barbican
+[barbican-api:children]
+barbican
+
+[barbican-keystone-listener:children]
+barbican
+
+[barbican-worker:children]
+barbican
+
+# Heat
+[heat-api:children]
+heat
+
+[heat-api-cfn:children]
+heat
+
+[heat-engine:children]
+heat
+
+# Murano
+[murano-api:children]
+murano
+
+[murano-engine:children]
+murano
+
+# Monasca
+[monasca-agent-collector:children]
+monasca-agent
+
+[monasca-agent-forwarder:children]
+monasca-agent
+
+[monasca-agent-statsd:children]
+monasca-agent
+
+[monasca-api:children]
+monasca
+
+[monasca-log-persister:children]
+monasca
+
+[monasca-log-metrics:children]
+monasca
+
+[monasca-thresh:children]
+monasca
+
+[monasca-notification:children]
+monasca
+
+[monasca-persister:children]
+monasca
+
+# Storm
+[storm-worker:children]
+storm
+
+[storm-nimbus:children]
+storm
+
+# Ironic
+[ironic-api:children]
+ironic
+
+[ironic-conductor:children]
+ironic
+
+[ironic-inspector:children]
+ironic
+
+[ironic-tftp:children]
+ironic
+
+[ironic-http:children]
+ironic
+
+# Magnum
+[magnum-api:children]
+magnum
+
+[magnum-conductor:children]
+magnum
+
+# Sahara
+[sahara-api:children]
+sahara
+
+[sahara-engine:children]
+sahara
+
+# Solum
+[solum-api:children]
+solum
+
+[solum-worker:children]
+solum
+
+[solum-deployer:children]
+solum
+
+[solum-conductor:children]
+solum
+
+[solum-application-deployment:children]
+solum
+
+[solum-image-builder:children]
+solum
+
+# Mistral
+[mistral-api:children]
+mistral
+
+[mistral-executor:children]
+mistral
+
+[mistral-engine:children]
+mistral
+
+[mistral-event-engine:children]
+mistral
+
+# Ceilometer
+[ceilometer-central:children]
+ceilometer
+
+[ceilometer-notification:children]
+ceilometer
+
+[ceilometer-compute:children]
+compute
+
+[ceilometer-ipmi:children]
+compute
+
+# Aodh
+[aodh-api:children]
+aodh
+
+[aodh-evaluator:children]
+aodh
+
+[aodh-listener:children]
+aodh
+
+[aodh-notifier:children]
+aodh
+
+# Cyborg
+[cyborg-api:children]
+cyborg
+
+[cyborg-agent:children]
+compute
+
+[cyborg-conductor:children]
+cyborg
+
+# Gnocchi
+[gnocchi-api:children]
+gnocchi
+
+[gnocchi-statsd:children]
+gnocchi
+
+[gnocchi-metricd:children]
+gnocchi
+
+# Trove
+[trove-api:children]
+trove
+
+[trove-conductor:children]
+trove
+
+[trove-taskmanager:children]
+trove
+
+# Watcher
+[watcher-api:children]
+watcher
+
+[watcher-engine:children]
+watcher
+
+[watcher-applier:children]
+watcher
+
+# Senlin
+[senlin-api:children]
+senlin
+
+[senlin-conductor:children]
+senlin
+
+[senlin-engine:children]
+senlin
+
+[senlin-health-manager:children]
+senlin
+
+# Octavia
+[octavia-api:children]
+octavia
+
+[octavia-driver-agent:children]
+octavia
+
+[octavia-health-manager:children]
+octavia
+
+[octavia-housekeeping:children]
+octavia
+
+[octavia-worker:children]
+octavia
+
+# Designate
+[designate-api:children]
+designate
+
+[designate-central:children]
+designate
+
+[designate-producer:children]
+designate
+
+[designate-mdns:children]
+designate
+
+[designate-worker:children]
+designate
+
+[designate-sink:children]
+designate
+
+[designate-backend-bind9:children]
+#designate
+
+# Placement
+[placement-api:children]
+placement
+
+# Zun
+[zun-api:children]
+zun
+
+[zun-wsproxy:children]
+zun
+
+[zun-compute:children]
+compute
+
+[zun-cni-daemon:children]
+compute
+
+# Skydive
+[skydive-analyzer:children]
+skydive
+
+[skydive-agent:children]
+compute
+network
+
+# Tacker
+[tacker-server:children]
+tacker
+
+[tacker-conductor:children]
+tacker
+
+# Vitrage
+[vitrage-api:children]
+vitrage
+
+[vitrage-notifier:children]
+vitrage
+
+[vitrage-graph:children]
+vitrage
+
+[vitrage-ml:children]
+vitrage
+
+[vitrage-persistor:children]
+vitrage
+
+# Blazar
+[blazar-api:children]
+blazar
+
+[blazar-manager:children]
+blazar
+
+# Prometheus
+[prometheus-node-exporter:children]
+monitoring
+control
+cluster
+compute
+network
+storage
+#external-ceph-mon
+#external-ceph-osd
+
+[prometheus-mysqld-exporter:children]
+mariadb
+
+[prometheus-haproxy-exporter:children]
+loadbalancer
+
+[prometheus-memcached-exporter:children]
+memcached
+
+[prometheus-cadvisor:children]
+monitoring
+control
+cluster
+compute
+network
+storage
+#external-ceph-mon
+#external-ceph-osd
+
+[prometheus-alertmanager:children]
+monitoring
+
+[prometheus-openstack-exporter:children]
+control
+
+[prometheus-elasticsearch-exporter:children]
+elasticsearch
+
+[prometheus-blackbox-exporter:children]
+monitoring
+
+[prometheus-libvirt-exporter:children]
+compute
+
+[masakari-api:children]
+control
+
+[masakari-engine:children]
+control
+
+[masakari-hostmonitor:children]
+control
+
+[masakari-instancemonitor:children]
+compute
+
+[ovn-controller:children]
+ovn-controller-compute
+ovn-controller-network
+
+[ovn-controller-compute:children]
+compute
+
+[ovn-controller-network:children]
+network
+
+[ovn-database:children]
+control
+
+[ovn-northd:children]
+ovn-database
+
+[ovn-nb-db:children]
+ovn-database
+
+[ovn-sb-db:children]
+ovn-database
+
+[prometheus-process-exporter:children]
+#external-ceph-mon
+#external-ceph-osd
+
+[prometheus-container-status-exporter:children]
+prometheus-cadvisor
+
+[external-ceph-mon]
+
+[external-ceph-osd]

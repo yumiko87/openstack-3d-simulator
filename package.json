@@ -1,0 +1,59 @@
+{
+  "name": "openstack-3d-simulator",
+  "private": false,
+  "version": "1.0.0",
+  "description": "Interactive 3D bubble topology and vendor-verified flowchart simulator for OpenStack Yoga (Kolla-Ansible), External Ceph RBD, Brocade FC Zone Manager, and Hitachi VSP SAN arrays.",
+  "license": "MIT",
+  "author": "yumiko87",
+  "homepage": "https://github.com/yumiko87/openstack-3d-simulator#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yumiko87/openstack-3d-simulator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/yumiko87/openstack-3d-simulator/issues"
+  },
+  "keywords": [
+    "openstack",
+    "kolla-ansible",
+    "ceph",
+    "rbd",
+    "hitachi",
+    "brocade",
+    "san",
+    "threejs",
+    "react-three-fiber",
+    "topology",
+    "visualization"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "sync-kolla": "tsx scripts/sync-kolla-configs.ts",
+    "verify": "tsx scripts/verify-topology.ts"
+  },
+  "dependencies": {
+    "@react-three/drei": "^9.114.3",
+    "@react-three/fiber": "^8.17.10",
+    "lucide-react": "^0.460.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.169.0",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.12",
+    "@types/three": "^0.169.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.0"
+  }
+}
