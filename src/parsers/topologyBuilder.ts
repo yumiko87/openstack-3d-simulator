@@ -18,6 +18,7 @@ import { parseCephInventory } from './cephParser';
 import { parseCinderConfig, parseHostCinderConfig } from './cinderParser';
 import { parseGlobals } from './globalsParser';
 import { parseOpenStackInventory } from './inventoryParser';
+import type { ParsedHostRuntime, ParsedRuntimeInfo } from './runtimeInfoParser';
 
 function ipToNum(ip: string): number {
   const parts = ip.split('.').map(Number);
@@ -59,6 +60,7 @@ export interface RawConfigBundle {
   inventoryCeph: string;
   cinder: string;
   kollaBundle: KollaBundle;
+  runtimeInfo?: ParsedRuntimeInfo;
 }
 
 export function buildTopology(bundle: RawConfigBundle): TopologyGraph {
@@ -67,6 +69,43 @@ export function buildTopology(bundle: RawConfigBundle): TopologyGraph {
   const ceph = parseCephInventory(bundle.inventoryCeph);
   const cinderSan = parseCinderConfig(bundle.cinder);
   const { cephConf, novaComputeConf, cinderHosts } = bundle.kollaBundle;
+  const runtimeHosts = bundle.runtimeInfo?.hosts ?? {};
+  const cephPools = bundle.runtimeInfo?.cephPools ?? [];
+
+  const getRuntime = (ip: string): ParsedHostRuntime | undefined => runtimeHosts[ip];
+
+  const runtimeServices = (ip: string, fallback: NodeServiceStatus[]): NodeServiceStatus[] => {
+    const rt = getRuntime(ip);
+    if (!rt || rt.containers.length === 0) return fallback;
+    return rt.containers.map((c) => ({
+      name: c.unhealthy ? `${c.name} (unhealthy)` : c.name,
+      group: c.image,
+      enabled: c.running,
+      reason: c.unhealthy
+        ? `Docker status: ${c.status}`
+        : !c.running
+        ? `Container not running (${c.status})`
+        : undefined,
+    }));
+  };
+
+  const runtimeSpecs = (ip: string, baseSpecs: { label: string; value: string }[]) => {
+    const rt = getRuntime(ip);
+    if (!rt) return baseSpecs;
+    const upCount = rt.containers.filter((c) => c.running).length;
+    const unhealthyNames = rt.containers.filter((c) => c.unhealthy).map((c) => c.name);
+    return [
+      ...(rt.hostname ? [{ label: 'Hostname', value: rt.hostname }] : []),
+      {
+        label: 'Containers (docker ps)',
+        value:
+          unhealthyNames.length > 0
+            ? `${upCount}/${rt.containers.length} Up · ⚠ unhealthy: ${unhealthyNames.join(', ')}`
+            : `${upCount}/${rt.containers.length} Up (healthy)`,
+      },
+      ...baseSpecs,
+    ];
+  };
 
   const mgmtIface = inv.allVars['network_interface'] ?? 'bond0.2601';
   const extIface = inv.allVars['external_interface'] ?? globals.externalVipInterface ?? 'bond0.2021';
@@ -299,6 +338,9 @@ export function buildTopology(bundle: RawConfigBundle): TopologyGraph {
   });
 
   clusterHosts.forEach((ip, i) => {
+    const hasUnhealthyMq = Boolean(
+      getRuntime(ip)?.containers.some((c) => c.name === 'rabbitmq' && c.unhealthy)
+    );
     nodes.push({
       id: `cluster-${ip}`,
       ip,
@@ -306,18 +348,20 @@ export function buildTopology(bundle: RawConfigBundle): TopologyGraph {
       shortLabel: shortIp(ip),
       zone: 'cluster',
       clusterFamily: 'core',
-      roleBadges: ['HAProxy', 'MariaDB', 'RabbitMQ'],
+      roleBadges: hasUnhealthyMq
+        ? ['HAProxy', 'MariaDB', 'RMQ ⚠']
+        : ['HAProxy', 'MariaDB', 'RabbitMQ'],
       color: ZONE_COLORS.cluster,
       radius: 0.84,
       isHero: true,
       isHybrid: false,
       inventoryGroups: inv.hostToGroups[ip] ?? [],
       interfaces: [mgmtIface, extIface],
-      services: buildCoreServices('cluster'),
-      specs: [
-        { label: 'Vai trò', value: 'Loadbalancer, DB Galera, RabbitMQ, HA Cluster' },
+      services: runtimeServices(ip, buildCoreServices('cluster')),
+      specs: runtimeSpecs(ip, [
+        { label: 'Vai trò', value: 'Loadbalancer, DB Galera, RabbitMQ, Keepalived' },
         { label: 'Galera gcache', value: '4G (wsrep :4567)' },
-      ],
+      ]),
       position: LAYOUT_ANCHORS.clusterArc[i] ?? { x: (i - 1) * 4.2, y: 12.2, z: 4.2 },
     });
   });
@@ -330,48 +374,71 @@ export function buildTopology(bundle: RawConfigBundle): TopologyGraph {
       shortLabel: shortIp(ip),
       zone: 'control',
       clusterFamily: 'core',
-      roleBadges: ['Keystone', 'Nova', 'Cinder-API'],
+      roleBadges: ['Keystone', 'Nova/Cinder', 'Octavia/DNS'],
       color: ZONE_COLORS.control,
       radius: 0.9,
       isHero: true,
       isHybrid: false,
       inventoryGroups: inv.hostToGroups[ip] ?? [],
       interfaces: [mgmtIface, extIface],
-      services: buildCoreServices('control'),
-      specs: [
+      services: runtimeServices(ip, buildCoreServices('control')),
+      specs: runtimeSpecs(ip, [
         { label: 'Release', value: `OpenStack ${globals.openstackRelease.toUpperCase()} (${globals.kollaBaseDistro}/${globals.kollaInstallType})` },
+        { label: 'Active Suites', value: 'Keystone, Nova, Cinder, Glance, Neutron, Octavia, Barbican, Manila, Senlin, Designate, Heat, Mistral' },
         { label: 'Cinder RPC Timeout', value: '180s (cinder-api.conf)' },
         { label: 'Compute Zones', value: `${computeZoneNames.length} HA clusters` },
-      ],
+      ]),
       position: LAYOUT_ANCHORS.controlArc[i] ?? { x: (i - 1) * 4.5, y: 10.4, z: -2.2 },
     });
   });
 
   networkHosts.forEach((ip, i) => {
+    const hasManila = Boolean(
+      getRuntime(ip)?.containers.some((c) => c.name === 'manila_share' || c.name === 'manila_data')
+    );
     nodes.push({
       id: `network-${ip}`,
       ip,
-      label: `Network ${ip}`,
+      label: `Network ${ip}${hasManila ? ' (+Manila)' : ''}`,
       shortLabel: shortIp(ip),
       zone: 'network',
       clusterFamily: 'core',
-      roleBadges: ['OVS', 'L3', 'DHCP'],
+      roleBadges: hasManila ? ['OVS', 'L3/DHCP', 'Manila'] : ['OVS', 'L3', 'DHCP'],
       color: ZONE_COLORS.network,
       radius: 0.72,
       isHero: true,
       isHybrid: false,
       inventoryGroups: inv.hostToGroups[ip] ?? [],
       interfaces: [mgmtIface, providerIface, extIface],
-      services: buildCoreServices('network'),
-      specs: [
+      services: runtimeServices(ip, buildCoreServices('network')),
+      specs: runtimeSpecs(ip, [
         { label: 'Provider Interface', value: providerIface },
         { label: 'VLAN Ranges', value: globals.vlanRanges },
-      ],
+        ...(hasManila ? [{ label: 'Unique Service', value: 'manila_share, manila_data' }] : []),
+      ]),
       position: LAYOUT_ANCHORS.networkWing[i] ?? { x: -16.2, y: 11.2, z: -i * 3 },
     });
   });
 
   monitoringHosts.forEach((ip, i) => {
+    const hasLiveStack = Boolean(
+      getRuntime(ip)?.containers.some(
+        (c) => c.running && (c.name === 'elasticsearch' || c.name === 'prometheus_server')
+      )
+    );
+    const monFallback: NodeServiceStatus[] = hasLiveStack
+      ? [
+          { name: 'elasticsearch', group: 'elasticsearch:7.14.2', enabled: true },
+          { name: 'kibana', group: 'kibana:7.14.2', enabled: true },
+          { name: 'prometheus_server', group: 'prometheus:v2.53.5', enabled: true },
+          { name: 'elastalert', group: 'elastalert', enabled: true },
+          { name: 'elastalert_praeco', group: 'elastalert_praeco', enabled: true },
+          { name: 'prometheus_elasticsearch_exporter', group: 'elasticsearch-exporter', enabled: true },
+          { name: 'prometheus_blackbox_exporter', group: 'blackbox-exporter', enabled: true },
+          { name: 'fluentd', group: 'fluentd', enabled: true },
+        ]
+      : buildCoreServices('monitoring');
+
     nodes.push({
       id: `monitoring-${ip}`,
       ip,
@@ -379,24 +446,37 @@ export function buildTopology(bundle: RawConfigBundle): TopologyGraph {
       shortLabel: shortIp(ip),
       zone: 'monitoring',
       clusterFamily: 'core',
-      roleBadges: ['Exporters', 'Fluentd'],
+      roleBadges: hasLiveStack
+        ? ['Prometheus', 'ES 7.14', 'Kibana', 'ElastAlert']
+        : ['Exporters', 'Fluentd'],
       color: ZONE_COLORS.monitoring,
-      radius: 0.68,
+      radius: 0.72,
       isHero: true,
       isHybrid: false,
       inventoryGroups: inv.hostToGroups[ip] ?? [],
       interfaces: [mgmtIface],
-      services: buildCoreServices('monitoring'),
-      specs: [
-        { label: 'Lưu ý globals.yml', value: 'ES / Grafana / Prom-Server = "no"' },
-        { label: 'Đang bật', value: 'Fluentd, Exporters (node, cAdvisor)' },
-      ],
+      services: runtimeServices(ip, monFallback),
+      specs: runtimeSpecs(ip, [
+        {
+          label: 'Runtime vs globals.yml',
+          value: hasLiveStack
+            ? 'ES 7.14.2, Kibana, Prometheus v2.53.5, ElastAlert ĐANG CHẠY (khác cờ "no" trong globals.yml)'
+            : 'Fluentd, Exporters (node, cAdvisor)',
+        },
+      ]),
       position: LAYOUT_ANCHORS.monitoringWing[i] ?? { x: 16.2, y: 11.2, z: -i * 3 },
     });
   });
 
   // --- 2. External Ceph MON (3) & OSD (18) ---
   cephMonIps.forEach((ip, i) => {
+    const monRt = getRuntime(ip);
+    const monFallback: NodeServiceStatus[] = [
+      { name: 'ceph-mon (v1:6789 / v2:3300)', group: 'ceph:v17', enabled: true },
+      { name: 'ceph-mgr (Dashboard :8080)', group: 'ceph:v17', enabled: true },
+      { name: 'ceph-crash', group: 'ceph:v17', enabled: true },
+      { name: 'CephX Auth', group: 'cephmon', enabled: globals.cephxEnabled },
+    ];
     nodes.push({
       id: `ceph-mon-${ip}`,
       ip,
@@ -404,24 +484,23 @@ export function buildTopology(bundle: RawConfigBundle): TopologyGraph {
       shortLabel: shortIp(ip),
       zone: 'ceph-mon',
       clusterFamily: 'storage-ceph',
-      roleBadges: ['Ceph MON', 'CephX'],
+      roleBadges: ['Ceph MON', 'v17 MGR', 'CephX'],
       color: ZONE_COLORS['ceph-mon'],
       radius: 0.82,
       isHero: true,
       isHybrid: false,
       inventoryGroups: ['cephmon'],
       interfaces: [cephConf.publicNetwork, cephConf.clusterNetwork],
-      services: [
-        { name: 'ceph-mon (v1:6789 / v2:3300)', group: 'cephmon', enabled: true },
-        { name: 'Ceph Dashboard (:8080)', group: 'cephmon', enabled: true },
-        { name: 'CephX Auth', group: 'cephmon', enabled: globals.cephxEnabled },
-      ],
-      specs: [
+      services: monRt ? runtimeServices(ip, monFallback) : monFallback,
+      specs: runtimeSpecs(ip, [
         { label: 'Member', value: cephConf.monNames[i] ?? `cephmon-0${i + 1}` },
         { label: 'FSID', value: cephConf.fsid },
         { label: 'Public Net', value: cephConf.publicNetwork },
         { label: 'Cluster Net', value: cephConf.clusterNetwork },
-      ],
+        ...(cephPools.length > 0
+          ? [{ label: `Ceph Pools (${cephPools.length})`, value: cephPools.join(', ') }]
+          : []),
+      ]),
       position: LAYOUT_ANCHORS.cephMonArc[i] ?? { x: -13 + (i - 1) * 4, y: -9.8, z: 3.5 },
     });
   });
@@ -590,7 +669,7 @@ export function buildTopology(bundle: RawConfigBundle): TopologyGraph {
           : `Node lai thuộc [${zoneName}] (nova-compute) + [storage] (cinder-volume Ceph: ${be?.enabledBackends.join(', ')} → pool ${be?.rbdPools.join(', ')}).`,
         inventoryGroups: inv.hostToGroups[ip] ?? [],
         interfaces: [mgmtIface, providerIface, cephConf.publicNetwork],
-        services: [
+        services: runtimeServices(ip, [
           { name: 'nova-compute (Ceph RBD)', group: zoneName, enabled: true },
           {
             name: `cinder-volume (${be?.enabledBackends.join(', ') || 'ceph'})`,
@@ -602,14 +681,14 @@ export function buildTopology(bundle: RawConfigBundle): TopologyGraph {
             : []),
           { name: 'Open vSwitch (OVS)', group: 'openvswitch', enabled: true },
           { name: 'libvirt-exporter / Fluentd', group: 'prometheus', enabled: flag('enable_prometheus') },
-        ],
-        specs: [
+        ]),
+        specs: runtimeSpecs(ip, [
           { label: 'HA Cluster', value: zoneName },
           { label: 'Backends', value: be?.enabledBackends.join(', ') || 'rbd' },
           { label: 'RBD Pools', value: allPools.join(', ') || 'volumes' },
           { label: 'Nova RBD Pool', value: novaComputeConf.imagesRbdPool },
           { label: 'CPU / RAM Ratio', value: `${novaComputeConf.cpuAllocationRatio}x / ${novaComputeConf.ramAllocationRatio}x` },
-        ],
+        ]),
         position: slot.cinder ?? { x: slot.group.x, y: 4.5, z: 5.0 },
       });
     });
@@ -783,20 +862,20 @@ export function buildTopology(bundle: RawConfigBundle): TopologyGraph {
       hybridDescription: `Node lai thuộc [${zoneName}] (nova-compute + multipathd) và [storage] (cinder-volume Hitachi HBSDFCDriver kết nối ${sanShort} ${h?.sanIp ?? ''}).`,
       inventoryGroups: inv.hostToGroups[cinderIp] ?? [],
       interfaces: [mgmtIface, providerIface, 'FC HBA (Dual Fabric)'],
-      services: [
+      services: runtimeServices(cinderIp, [
         { name: 'nova-compute', group: zoneName, enabled: true },
         { name: `cinder-volume (${sanShort} HBSDFCDriver)`, group: 'storage', enabled: flag('enable_cinder') },
         { name: 'Brocade FC Zone Manager', group: 'fc-zone-manager', enabled: Boolean(h?.zoningRequest) },
         { name: 'multipathd', group: 'multipathd', enabled: true },
         { name: 'Open vSwitch (OVS)', group: 'openvswitch', enabled: true },
-      ],
-      specs: [
+      ]),
+      specs: runtimeSpecs(cinderIp, [
         { label: 'HA Cluster', value: zoneName },
         { label: 'SAN Backend', value: h?.volumeBackendName ?? 'Hitachi' },
         { label: 'Hitachi REST IP', value: `${h?.sanIp ?? ''}:${h?.sanApiPort ?? '23451'}` },
         { label: 'Storage ID', value: h?.storageId ?? '' },
         { label: 'Brocade Directors', value: '10.205.14.46 & 10.205.14.49' },
-      ],
+      ]),
       position: { x: slot.x, y: slot.yCinder, z: slot.zCinder },
     });
 
@@ -1078,8 +1157,8 @@ export function buildTopology(bundle: RawConfigBundle): TopologyGraph {
     },
     {
       id: 'hull-monitoring',
-      label: 'MONITORING',
-      subtitle: 'Fluentd · Exporters',
+      label: 'MONITORING & LOGGING',
+      subtitle: 'Prometheus v2.53 · ES 7.14 · Kibana · ElastAlert',
       color: '#64748b',
       center: { x: 16.8, y: 11.2, z: -1.0 },
       size: [4, 2.8, 6],

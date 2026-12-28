@@ -58,7 +58,7 @@ Body:
           'Middleware keystonemiddleware gọi Keystone trên Control (10.211.112.1) xác minh token & RBAC project; kết quả được cache tại Memcached.',
         detail: `GET http://10.13.3.252:5000/v3/auth/tokens
 X-Subject-Token: gAAAAAB...
--> Memcached cache lookup/store (10.211.112.1/4/7:11211)
+Containers: keystone + keystone_fernet + memcached (10.211.112.1/4/7:11211)
 -> 200 OK (project_id, user_id, roles validated)`,
         protocol: 'HTTP :5000',
         plane: 'management',
@@ -96,7 +96,7 @@ X-Subject-Token: gAAAAAB...
         shortTitle: 'Cinder-API → Galera 3x Sync',
         description:
           'Cinder-API ghi record volumes (status="creating") vào MariaDB (10.211.112.2); Galera đồng bộ write-set tức thời (synchronous wsrep :4567, gcache=4G) sang .5 & .10.',
-        detail: `MariaDB (10.211.112.2:3306):
+        detail: `MariaDB (10.211.112.2:3306, mariadb_clustercheck healthy):
   INSERT INTO volumes (id, size, status) VALUES ('<uuid>', 100, 'creating');
 Galera wsrep_replicate (TCP :4567, gcache.size=4G):
   10.211.112.2 ==SYNC==> 10.211.112.5 & 10.211.112.10 (certification ACK)`,
@@ -160,10 +160,9 @@ Task: create_volume() -> librbd connect to External Ceph`,
         description:
           '10.211.114.40 xác thực CephX với Ceph MON quorum (10.211.116.112–114) và tải Cluster Map / CRUSH Map để client tự tính PG → Acting Set mà không qua proxy trung tâm.',
         detail: `1. CephX mutual auth (external_ceph_cephx_enabled=yes)
-2. Paxos quorum trên 3 MON: .112 / .113 / .114
-3. Client chạy thuật toán CRUSH tại local:
-   object rbd_id.volume-<uuid> -> hash -> PG 3.a4
-   -> Acting Set: [Primary: osd.1 (.1), Secondary: osd.2 (.2), Tertiary: osd.3 (.3)]`,
+2. Paxos quorum trên 3 MON (ceph-mon v17 + ceph-mgr): .112 / .113 / .114
+3. Active pools (16): volumes_hdd_01/02, volumes_ssd_01/02, volumes_hdd_vtcc_01, volumes_ssd_vtcc_01, vms, backups, images, images_hla, images_02
+4. Client chạy CRUSH tại local -> PG 3.a4 -> [osd.1 (.1), osd.2 (.2), osd.3 (.3)]`,
         protocol: 'CephX / CRUSH Map',
         plane: 'ceph',
         phase: 'sync',
@@ -597,6 +596,7 @@ Verify: CPU model match, shared_storage=True (Ceph RBD pool=vms), SAME HA=True`,
         shortTitle: 'A (114.40) ⇒ B (114.41) RAM',
         description: 'QEMU/libvirtd truyền lặp các trang RAM thay đổi (dirty pages) trực tiếp từ Compute A (10.211.114.40) sang Compute B (10.211.114.41) với auto_converge=true và completion_timeout=300s.',
         detail: `virDomainMigrateToURI3(tcp://10.211.114.41:49152/system, VIR_MIGRATE_LIVE)
+Containers: nova_compute + nova_libvirt + nova_ssh (10.211.114.40 -> .41)
 kolla/config/nova/nova-compute.conf:
   live_migration_permit_auto_converge = true
   live_migration_completion_timeout = 300
@@ -1253,7 +1253,9 @@ Brocade SSH: zonedelete old zone (nếu không còn LUN khác) & cfgenable`,
         title: 'Glance xác minh Image RBD trên Ceph MON',
         shortTitle: 'Glance → Ceph MON',
         description: 'Vì glance_backend_ceph=yes, Glance trả RBD URI trực tiếp (rbd://...) để Compute clone CoW mà không phải tải qua HTTP.',
-        detail: `glance-api (10.211.112.1) -> rbd://<fsid>/images/<img-id>/snap\nCeph MON quorum: 10.211.116.112-114`,
+        detail: `glance-api (10.211.112.1) -> rbd://<fsid>/images/<img-id>/snap
+Pools ảnh: images, images_hla, images_02 | VM disk pool: vms
+Ceph MON quorum (ceph-mon v17 / ceph-mgr): 10.211.116.112-114`,
         protocol: 'RADOS / CephX',
         plane: 'ceph',
         phase: 'storage',
@@ -1529,19 +1531,22 @@ rbd export-diff -> pool: backups (backend: vtt-hdd-bak)`,
 
   {
     id: 'monitoring-logging',
-    title: 'Thu thập Metrics & Logs (Fluentd)',
+    title: 'Thu thập Metrics, ES/Kibana & ElastAlert',
     tag: 'Monitor',
     accentColor: '#94a3b8',
     summary:
-      'Exporters (node, libvirt, cAdvisor, openstack, mysqld, haproxy, container-status) & Fluentd thu thập dữ liệu trên toàn bộ node, buffer cục bộ và đẩy về endpoint 10.211.115.252.',
-    vendorRefs: ['Kolla-Ansible Monitoring', 'Prometheus Exporters', 'Fluentd'],
+      'Xác thực từ container runtime (docker ps): dù globals.yml ghi "no", cụm Monitoring 10.211.112.6/.9/.12 (hlc-yoga02-ctrl01..03) ĐANG CHẠY ĐẦY ĐỦ prometheus_server:v2.53.5, elasticsearch:7.14.2, kibana:7.14.2, elastalert & elastalert_praeco.',
+    vendorRefs: ['Prometheus v2.53.5', 'Elasticsearch/Kibana 7.14.2', 'ElastAlert & Fluentd'],
     steps: [
       {
         id: 'mon-1',
-        title: 'Exporters thu thập telemetry toàn cụm',
-        shortTitle: 'All Tiers → Monitoring',
-        description: 'Các Prometheus exporters đang bật (enable_prometheus: yes) cung cấp số liệu CPU, RAM, libvirt, container, MariaDB và HAProxy.',
-        detail: `Active exporters (globals.txt):\n- node-exporter, cAdvisor, container-status-exporter\n- libvirt-exporter (compute)\n- openstack-exporter (control)\n- mysqld/haproxy exporter (cluster)`,
+        title: 'Prometheus Server v2.53.5 scrape exporters toàn cụm',
+        shortTitle: 'All Tiers → Prometheus',
+        description: 'prometheus_server:v2.53.5 trên 10.211.112.6/.9/.12 thu thập số liệu từ node, cAdvisor, libvirt, container-status, openstack, mysqld, haproxy, memcached, elasticsearch & blackbox exporters.',
+        detail: `Active containers trên 10.211.112.6/.9/.12 (hlc-yoga02-ctrl01..03):
+- prometheus_server:v2.53.5
+- prometheus_elasticsearch_exporter + prometheus_blackbox_exporter
+- Scrape: openstack_exporter (control), mysqld/haproxy_exporter (cluster), libvirt_exporter (compute), node/cadvisor/container_status_exporter (all)`,
         protocol: 'HTTP Scrape',
         plane: 'monitoring',
         phase: 'data',
@@ -1564,38 +1569,43 @@ rbd export-diff -> pool: backups (backend: vtt-hdd-bak)`,
       },
       {
         id: 'mon-2',
-        title: 'Fluentd parse log container & buffer',
-        shortTitle: 'Fluentd Buffer & Tag',
-        description: 'Fluentd (enable_fluentd: yes) thu thập stdout/stderr của Kolla container, gắn tag service/host và đệm cục bộ chống mất log.',
-        detail: `kolla-logs -> fluentd parse (nova, cinder, keystone, haproxy)\nNote: enable_elasticsearch/grafana/prometheus_server="no" trong globals.txt`,
-        protocol: 'Fluentd Forward',
+        title: 'Fluentd đẩy logs vào cụm Elasticsearch 7.14.2',
+        shortTitle: 'Fluentd → ES 7.14 Cluster',
+        description: 'Fluentd trên toàn cụm gửi logs đã parse vào cụm Elasticsearch:7.14.2 đang chạy active trên 10.211.112.6 ↔ .9 ↔ .12 (đồng bộ shard nội bộ).',
+        detail: `fluentd -> elasticsearch:7.14.2 (10.211.112.6 / .9 / .12)
+Shard replication: .6 <-> .9 <-> .12 (cluster nội bộ)
+Lưu ý: runtime thực tế khác với globals.yml (enable_elasticsearch="no")!`,
+        protocol: 'ES Shard Sync',
         plane: 'monitoring',
         phase: 'sync',
         actors: ['monitoring-10.211.112.6', 'monitoring-10.211.112.9', 'monitoring-10.211.112.12'],
         hops: [
-          { from: 'monitoring-10.211.112.6', to: 'monitoring-10.211.112.9', plane: 'monitoring', protocol: 'Log Forward' },
-          { from: 'monitoring-10.211.112.9', to: 'monitoring-10.211.112.12', plane: 'monitoring', protocol: 'Buffer Sync' },
+          { from: 'monitoring-10.211.112.6', to: 'monitoring-10.211.112.9', plane: 'monitoring', protocol: 'ES Shard Sync' },
+          { from: 'monitoring-10.211.112.9', to: 'monitoring-10.211.112.12', plane: 'monitoring', protocol: 'ES Shard Sync' },
         ],
         cameraFocus: { position: [16, 8.5, 16], target: [14.2, 6.8, -1.2] },
-        durationSec: 2.1,
+        durationSec: 2.3,
       },
       {
         id: 'mon-3',
-        title: 'Đẩy Logs ra Elasticsearch VIP 10.211.115.252',
-        shortTitle: 'Monitoring → ES VIP',
-        description: 'Log đã chuẩn hóa được gửi qua TLS X-Pack tới elasticsearch_address 10.211.115.252 (password đã được ẩn).',
-        detail: `elasticsearch_address: "10.211.115.252"\nes_enable_xpack: "yes"\nfluentd_elasticsearch_user: "fluentd"\npassword: "***"`,
+        title: 'Kibana 7.14.2 & ElastAlert / Praeco qua VIP',
+        shortTitle: 'Kibana/ElastAlert → VIP',
+        description: 'Kibana:7.14.2, elastalert và elastalert_praeco truy vấn cụm Elasticsearch, gửi cảnh báo và expose dashboard qua VIP 10.211.115.252.',
+        detail: `Active UI & Alerting containers (ctrl01..03):
+- kibana:7.14.2 (query ES 7.14.2)
+- elastalert + elastalert_praeco (rule evaluation & alerting)
+External endpoint: VIP 10.211.115.252 (password đã được ẩn)`,
         protocol: 'HTTPS / X-Pack',
         plane: 'monitoring',
         phase: 'data',
         actors: ['monitoring-10.211.112.6', 'monitoring-10.211.112.9', 'vip-external'],
         hops: [
-          { from: 'monitoring-10.211.112.6', to: 'vip-external', plane: 'monitoring', protocol: 'Fluentd → ES' },
-          { from: 'monitoring-10.211.112.9', to: 'vip-external', plane: 'monitoring', protocol: 'Fluentd → ES' },
+          { from: 'monitoring-10.211.112.6', to: 'vip-external', plane: 'monitoring', protocol: 'Kibana → VIP' },
+          { from: 'monitoring-10.211.112.9', to: 'vip-external', plane: 'monitoring', protocol: 'ElastAlert → VIP' },
         ],
         isParallel: true,
         cameraFocus: { position: [10, 12.5, 22], target: [5, 9.5, 1] },
-        durationSec: 2.3,
+        durationSec: 2.4,
       },
     ],
   },

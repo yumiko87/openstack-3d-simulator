@@ -1,0 +1,2456 @@
+{
+  "hosts": {
+    "10.211.112.1": {
+      "ip": "10.211.112.1",
+      "hostname": "hlc-yoga02-ctrl-rabbitmq04",
+      "containers": [
+        {
+          "name": "octavia_worker",
+          "image": "kolla/ubuntu-source-octavia-worker:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "octavia_housekeeping",
+          "image": "kolla/ubuntu-source-octavia-housekeeping:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "octavia_health_manager",
+          "image": "kolla/ubuntu-source-octavia-health-manager:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "octavia_api",
+          "image": "kolla/ubuntu-source-octavia-api:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "horizon",
+          "image": "openstack.kolla/ubuntu-source-horizon:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "barbican_worker",
+          "image": "openstack.kolla/ubuntu-source-barbican-worker:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "barbican_keystone_listener",
+          "image": "openstack.kolla/ubuntu-source-barbican-keystone-listener:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "barbican_api",
+          "image": "openstack.kolla/ubuntu-source-barbican-api:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "manila_scheduler",
+          "image": "openstack.kolla/ubuntu-source-manila-scheduler:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "manila_api",
+          "image": "openstack.kolla/ubuntu-source-manila-api:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "senlin_health_manager",
+          "image": "kolla/ubuntu-source-senlin-health-manager:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "senlin_engine",
+          "image": "kolla/ubuntu-source-senlin-engine:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "senlin_conductor",
+          "image": "kolla/ubuntu-source-senlin-conductor:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "senlin_api",
+          "image": "kolla/ubuntu-source-senlin-api:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "designate_sink",
+          "image": "openstack.kolla/ubuntu-source-designate-sink:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "designate_worker",
+          "image": "openstack.kolla/ubuntu-source-designate-worker:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "designate_mdns",
+          "image": "openstack.kolla/ubuntu-source-designate-mdns:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "designate_producer",
+          "image": "openstack.kolla/ubuntu-source-designate-producer:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "designate_central",
+          "image": "openstack.kolla/ubuntu-source-designate-central:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "designate_api",
+          "image": "openstack.kolla/ubuntu-source-designate-api:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "keystone",
+          "image": "kolla/ubuntu-source-keystone:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "nova_api",
+          "image": "kolla/ubuntu-source-nova-api:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "heat_engine",
+          "image": "kolla/ubuntu-source-heat-engine:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "heat_api_cfn",
+          "image": "kolla/ubuntu-source-heat-api-cfn:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "heat_api",
+          "image": "kolla/ubuntu-source-heat-api:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "mistral_executor",
+          "image": "cloud-htcntt/ubuntu-source-mistral-executor:yoga-build",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "mistral_engine",
+          "image": "cloud-htcntt/ubuntu-source-mistral-engine:yoga-build",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "mistral_event_engine",
+          "image": "kolla/ubuntu-source-mistral-event-engine:yoga-install-action",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "mistral_api",
+          "image": "kolla/ubuntu-source-mistral-api:yoga-install-action",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "glance_api",
+          "image": "openstack.kolla/ubuntu-source-glance-api:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "neutron_server",
+          "image": "openstack.kolla/ubuntu-source-neutron-server:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "nova_novncproxy",
+          "image": "kolla/ubuntu-source-nova-novncproxy:yoga-clipboard",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "nova_conductor",
+          "image": "openstack.kolla/ubuntu-source-nova-conductor:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "nova_scheduler",
+          "image": "openstack.kolla/ubuntu-source-nova-scheduler:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "placement_api",
+          "image": "openstack.kolla/ubuntu-source-placement-api:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "cinder_scheduler",
+          "image": "openstack.kolla/ubuntu-source-cinder-scheduler:yoga",
+          "status": "Up 5 days (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "cinder_api",
+          "image": "openstack.kolla/ubuntu-source-cinder-api:yoga",
+          "status": "Up 12 days (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "keystone_fernet",
+          "image": "openstack.kolla/ubuntu-source-keystone-fernet:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "keystone_ssh",
+          "image": "openstack.kolla/ubuntu-source-keystone-ssh:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_openstack_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-openstack-exporter:yoga",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_cadvisor",
+          "image": "openstack.kolla/ubuntu-source-prometheus-cadvisor:yoga",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_memcached_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-memcached-exporter:yoga",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_node_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-node-exporter:yoga",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_container_status_exporter",
+          "image": "rocky/container-status-exporter:v0.2.0",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "memcached",
+          "image": "openstack.kolla/ubuntu-source-memcached:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "cron",
+          "image": "openstack.kolla/ubuntu-source-cron:yoga",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "kolla_toolbox",
+          "image": "openstack.kolla/ubuntu-source-kolla-toolbox:yoga",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "fluentd",
+          "image": "openstack.kolla/ubuntu-source-fluentd:yoga",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        }
+      ]
+    },
+    "10.211.112.4": {
+      "ip": "10.211.112.4",
+      "hostname": "hlc-yoga02-ctrl-rabbitmq05",
+      "containers": [
+        {
+          "name": "octavia_worker",
+          "image": "kolla/ubuntu-source-octavia-worker:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "octavia_housekeeping",
+          "image": "kolla/ubuntu-source-octavia-housekeeping:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "octavia_health_manager",
+          "image": "kolla/ubuntu-source-octavia-health-manager:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "octavia_api",
+          "image": "kolla/ubuntu-source-octavia-api:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "horizon",
+          "image": "openstack.kolla/ubuntu-source-horizon:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "barbican_worker",
+          "image": "openstack.kolla/ubuntu-source-barbican-worker:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "barbican_keystone_listener",
+          "image": "openstack.kolla/ubuntu-source-barbican-keystone-listener:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "barbican_api",
+          "image": "openstack.kolla/ubuntu-source-barbican-api:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "manila_scheduler",
+          "image": "openstack.kolla/ubuntu-source-manila-scheduler:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "manila_api",
+          "image": "openstack.kolla/ubuntu-source-manila-api:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "senlin_health_manager",
+          "image": "kolla/ubuntu-source-senlin-health-manager:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "senlin_engine",
+          "image": "kolla/ubuntu-source-senlin-engine:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "senlin_conductor",
+          "image": "kolla/ubuntu-source-senlin-conductor:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "senlin_api",
+          "image": "kolla/ubuntu-source-senlin-api:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "designate_sink",
+          "image": "openstack.kolla/ubuntu-source-designate-sink:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "designate_worker",
+          "image": "openstack.kolla/ubuntu-source-designate-worker:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "designate_mdns",
+          "image": "openstack.kolla/ubuntu-source-designate-mdns:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "designate_producer",
+          "image": "openstack.kolla/ubuntu-source-designate-producer:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "designate_central",
+          "image": "openstack.kolla/ubuntu-source-designate-central:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "designate_api",
+          "image": "openstack.kolla/ubuntu-source-designate-api:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "keystone",
+          "image": "kolla/ubuntu-source-keystone:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "nova_api",
+          "image": "kolla/ubuntu-source-nova-api:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "heat_engine",
+          "image": "kolla/ubuntu-source-heat-engine:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "heat_api_cfn",
+          "image": "kolla/ubuntu-source-heat-api-cfn:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "heat_api",
+          "image": "kolla/ubuntu-source-heat-api:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "mistral_executor",
+          "image": "cloud-htcntt/ubuntu-source-mistral-executor:yoga-build",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "mistral_engine",
+          "image": "cloud-htcntt/ubuntu-source-mistral-engine:yoga-build",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "mistral_event_engine",
+          "image": "kolla/ubuntu-source-mistral-event-engine:yoga-install-action",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "mistral_api",
+          "image": "kolla/ubuntu-source-mistral-api:yoga-install-action",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_openstack_exporter_legacy",
+          "image": "cloud-htcntt/prometheus-openstack-exporter:3.4",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "glance_api",
+          "image": "openstack.kolla/ubuntu-source-glance-api:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "neutron_server",
+          "image": "openstack.kolla/ubuntu-source-neutron-server:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "nova_novncproxy",
+          "image": "kolla/ubuntu-source-nova-novncproxy:yoga-clipboard",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "nova_conductor",
+          "image": "openstack.kolla/ubuntu-source-nova-conductor:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "nova_scheduler",
+          "image": "openstack.kolla/ubuntu-source-nova-scheduler:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "placement_api",
+          "image": "openstack.kolla/ubuntu-source-placement-api:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "cinder_scheduler",
+          "image": "openstack.kolla/ubuntu-source-cinder-scheduler:yoga",
+          "status": "Up 5 days (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "cinder_api",
+          "image": "openstack.kolla/ubuntu-source-cinder-api:yoga",
+          "status": "Up 12 days (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "keystone_fernet",
+          "image": "openstack.kolla/ubuntu-source-keystone-fernet:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "keystone_ssh",
+          "image": "openstack.kolla/ubuntu-source-keystone-ssh:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_openstack_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-openstack-exporter:yoga",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_cadvisor",
+          "image": "openstack.kolla/ubuntu-source-prometheus-cadvisor:yoga",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_memcached_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-memcached-exporter:yoga",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_node_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-node-exporter:yoga",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_container_status_exporter",
+          "image": "rocky/container-status-exporter:v0.2.0",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "memcached",
+          "image": "openstack.kolla/ubuntu-source-memcached:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "cron",
+          "image": "openstack.kolla/ubuntu-source-cron:yoga",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "kolla_toolbox",
+          "image": "openstack.kolla/ubuntu-source-kolla-toolbox:yoga",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "fluentd",
+          "image": "openstack.kolla/ubuntu-source-fluentd:yoga",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        }
+      ]
+    },
+    "10.211.112.7": {
+      "ip": "10.211.112.7",
+      "hostname": "hlc-yoga02-ctrl-rabbitmq06",
+      "containers": [
+        {
+          "name": "horizon",
+          "image": "openstack.kolla/ubuntu-source-horizon:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "octavia_worker",
+          "image": "kolla/ubuntu-source-octavia-worker:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "octavia_housekeeping",
+          "image": "kolla/ubuntu-source-octavia-housekeeping:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "octavia_health_manager",
+          "image": "kolla/ubuntu-source-octavia-health-manager:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "octavia_api",
+          "image": "kolla/ubuntu-source-octavia-api:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "barbican_worker",
+          "image": "openstack.kolla/ubuntu-source-barbican-worker:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "barbican_keystone_listener",
+          "image": "openstack.kolla/ubuntu-source-barbican-keystone-listener:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "barbican_api",
+          "image": "openstack.kolla/ubuntu-source-barbican-api:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "manila_scheduler",
+          "image": "openstack.kolla/ubuntu-source-manila-scheduler:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "manila_api",
+          "image": "openstack.kolla/ubuntu-source-manila-api:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "senlin_health_manager",
+          "image": "kolla/ubuntu-source-senlin-health-manager:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "senlin_engine",
+          "image": "kolla/ubuntu-source-senlin-engine:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "senlin_conductor",
+          "image": "kolla/ubuntu-source-senlin-conductor:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "senlin_api",
+          "image": "kolla/ubuntu-source-senlin-api:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "designate_sink",
+          "image": "openstack.kolla/ubuntu-source-designate-sink:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "designate_worker",
+          "image": "openstack.kolla/ubuntu-source-designate-worker:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "designate_mdns",
+          "image": "openstack.kolla/ubuntu-source-designate-mdns:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "designate_producer",
+          "image": "openstack.kolla/ubuntu-source-designate-producer:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "designate_central",
+          "image": "openstack.kolla/ubuntu-source-designate-central:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "designate_api",
+          "image": "openstack.kolla/ubuntu-source-designate-api:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "keystone",
+          "image": "kolla/ubuntu-source-keystone:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "nova_api",
+          "image": "kolla/ubuntu-source-nova-api:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "heat_engine",
+          "image": "kolla/ubuntu-source-heat-engine:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "heat_api_cfn",
+          "image": "kolla/ubuntu-source-heat-api-cfn:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "heat_api",
+          "image": "kolla/ubuntu-source-heat-api:yoga_custom_public_cloud",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "mistral_executor",
+          "image": "cloud-htcntt/ubuntu-source-mistral-executor:yoga-build",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "mistral_engine",
+          "image": "cloud-htcntt/ubuntu-source-mistral-engine:yoga-build",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "mistral_event_engine",
+          "image": "kolla/ubuntu-source-mistral-event-engine:yoga-install-action",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "mistral_api",
+          "image": "kolla/ubuntu-source-mistral-api:yoga-install-action",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "glance_api",
+          "image": "openstack.kolla/ubuntu-source-glance-api:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "neutron_server",
+          "image": "openstack.kolla/ubuntu-source-neutron-server:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "nova_novncproxy",
+          "image": "kolla/ubuntu-source-nova-novncproxy:yoga-clipboard",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "nova_conductor",
+          "image": "openstack.kolla/ubuntu-source-nova-conductor:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "nova_scheduler",
+          "image": "openstack.kolla/ubuntu-source-nova-scheduler:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "placement_api",
+          "image": "openstack.kolla/ubuntu-source-placement-api:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "cinder_scheduler",
+          "image": "openstack.kolla/ubuntu-source-cinder-scheduler:yoga",
+          "status": "Up 5 days (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "cinder_api",
+          "image": "openstack.kolla/ubuntu-source-cinder-api:yoga",
+          "status": "Up 12 days (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "keystone_fernet",
+          "image": "openstack.kolla/ubuntu-source-keystone-fernet:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "keystone_ssh",
+          "image": "openstack.kolla/ubuntu-source-keystone-ssh:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_openstack_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-openstack-exporter:yoga",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_cadvisor",
+          "image": "openstack.kolla/ubuntu-source-prometheus-cadvisor:yoga",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_memcached_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-memcached-exporter:yoga",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_node_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-node-exporter:yoga",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_container_status_exporter",
+          "image": "rocky/container-status-exporter:v0.2.0",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "memcached",
+          "image": "openstack.kolla/ubuntu-source-memcached:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "cron",
+          "image": "openstack.kolla/ubuntu-source-cron:yoga",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "kolla_toolbox",
+          "image": "openstack.kolla/ubuntu-source-kolla-toolbox:yoga",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "fluentd",
+          "image": "openstack.kolla/ubuntu-source-fluentd:yoga",
+          "status": "Up 2 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        }
+      ]
+    },
+    "10.211.112.2": {
+      "ip": "10.211.112.2",
+      "hostname": "hlc-yoga02-ctrl-rabbitmq01",
+      "containers": [
+        {
+          "name": "keepalived",
+          "image": "openstack.kolla/ubuntu-source-keepalived:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "haproxy",
+          "image": "openstack.kolla/ubuntu-source-haproxy:yoga",
+          "status": "Up 11 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "rabbitmq",
+          "image": "openstack.kolla/ubuntu-source-rabbitmq:yoga",
+          "status": "Up 11 months (unhealthy)",
+          "running": true,
+          "healthy": false,
+          "unhealthy": true
+        },
+        {
+          "name": "prometheus_cadvisor",
+          "image": "openstack.kolla/ubuntu-source-prometheus-cadvisor:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_haproxy_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-haproxy-exporter:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_mysqld_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-mysqld-exporter:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_node_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-node-exporter:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_container_status_exporter",
+          "image": "rocky/container-status-exporter:v0.2.0",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "mariadb_clustercheck",
+          "image": "openstack.kolla/ubuntu-source-mariadb-clustercheck:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "mariadb",
+          "image": "openstack.kolla/ubuntu-source-mariadb-server:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "cron",
+          "image": "openstack.kolla/ubuntu-source-cron:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "kolla_toolbox",
+          "image": "openstack.kolla/ubuntu-source-kolla-toolbox:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "fluentd",
+          "image": "openstack.kolla/ubuntu-source-fluentd:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        }
+      ]
+    },
+    "10.211.112.5": {
+      "ip": "10.211.112.5",
+      "hostname": "hlc-yoga02-ctrl-rabbitmq02",
+      "containers": [
+        {
+          "name": "keepalived",
+          "image": "openstack.kolla/ubuntu-source-keepalived:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "haproxy",
+          "image": "openstack.kolla/ubuntu-source-haproxy:yoga",
+          "status": "Up 11 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "rabbitmq",
+          "image": "openstack.kolla/ubuntu-source-rabbitmq:yoga",
+          "status": "Up 11 months (unhealthy)",
+          "running": true,
+          "healthy": false,
+          "unhealthy": true
+        },
+        {
+          "name": "prometheus_cadvisor",
+          "image": "openstack.kolla/ubuntu-source-prometheus-cadvisor:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_haproxy_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-haproxy-exporter:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_mysqld_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-mysqld-exporter:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_node_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-node-exporter:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_container_status_exporter",
+          "image": "rocky/container-status-exporter:v0.2.0",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "mariadb_clustercheck",
+          "image": "openstack.kolla/ubuntu-source-mariadb-clustercheck:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "mariadb",
+          "image": "openstack.kolla/ubuntu-source-mariadb-server:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "cron",
+          "image": "openstack.kolla/ubuntu-source-cron:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "kolla_toolbox",
+          "image": "openstack.kolla/ubuntu-source-kolla-toolbox:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "fluentd",
+          "image": "openstack.kolla/ubuntu-source-fluentd:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        }
+      ]
+    },
+    "10.211.112.10": {
+      "ip": "10.211.112.10",
+      "hostname": "hlc-yoga02-ctrl-rabbitmq03",
+      "containers": [
+        {
+          "name": "keepalived",
+          "image": "openstack.kolla/ubuntu-source-keepalived:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "haproxy",
+          "image": "openstack.kolla/ubuntu-source-haproxy:yoga",
+          "status": "Up 40 hours (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "rabbitmq",
+          "image": "openstack.kolla/ubuntu-source-rabbitmq:yoga",
+          "status": "Up 11 months (unhealthy)",
+          "running": true,
+          "healthy": false,
+          "unhealthy": true
+        },
+        {
+          "name": "prometheus_cadvisor",
+          "image": "openstack.kolla/ubuntu-source-prometheus-cadvisor:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_haproxy_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-haproxy-exporter:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_mysqld_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-mysqld-exporter:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_node_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-node-exporter:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_container_status_exporter",
+          "image": "rocky/container-status-exporter:v0.2.0",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "mariadb_clustercheck",
+          "image": "openstack.kolla/ubuntu-source-mariadb-clustercheck:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "mariadb",
+          "image": "openstack.kolla/ubuntu-source-mariadb-server:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "cron",
+          "image": "openstack.kolla/ubuntu-source-cron:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "kolla_toolbox",
+          "image": "openstack.kolla/ubuntu-source-kolla-toolbox:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "fluentd",
+          "image": "openstack.kolla/ubuntu-source-fluentd:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        }
+      ]
+    },
+    "10.211.112.3": {
+      "ip": "10.211.112.3",
+      "hostname": "hlc-yoga02-ctrl-network01",
+      "containers": [
+        {
+          "name": "manila_share",
+          "image": "kolla/ubuntu-source-manila-share:yoga-custom-1.0",
+          "status": "Up 11 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "manila_data",
+          "image": "kolla/ubuntu-source-manila-data:yoga-custom-1.0",
+          "status": "Up 11 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "neutron_metadata_agent",
+          "image": "openstack.kolla/ubuntu-source-neutron-metadata-agent:yoga",
+          "status": "Up 11 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "neutron_l3_agent",
+          "image": "openstack.kolla/ubuntu-source-neutron-l3-agent:yoga",
+          "status": "Up 11 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "neutron_dhcp_agent",
+          "image": "openstack.kolla/ubuntu-source-neutron-dhcp-agent:yoga",
+          "status": "Up 11 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "neutron_openvswitch_agent",
+          "image": "openstack.kolla/ubuntu-source-neutron-openvswitch-agent:yoga",
+          "status": "Up 11 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "openvswitch_vswitchd",
+          "image": "openstack.kolla/ubuntu-source-openvswitch-vswitchd:yoga",
+          "status": "Up 11 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "openvswitch_db",
+          "image": "openstack.kolla/ubuntu-source-openvswitch-db-server:yoga",
+          "status": "Up 11 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_cadvisor",
+          "image": "openstack.kolla/ubuntu-source-prometheus-cadvisor:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_node_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-node-exporter:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_container_status_exporter",
+          "image": "rocky/container-status-exporter:v0.2.0",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "cron",
+          "image": "openstack.kolla/ubuntu-source-cron:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "kolla_toolbox",
+          "image": "openstack.kolla/ubuntu-source-kolla-toolbox:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "fluentd",
+          "image": "openstack.kolla/ubuntu-source-fluentd:yoga",
+          "status": "Up 6 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        }
+      ]
+    },
+    "10.211.112.8": {
+      "ip": "10.211.112.8",
+      "hostname": "hlc-yoga02-ctrl-network02",
+      "containers": [
+        {
+          "name": "neutron_metadata_agent",
+          "image": "openstack.kolla/ubuntu-source-neutron-metadata-agent:yoga",
+          "status": "Up 11 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "neutron_l3_agent",
+          "image": "openstack.kolla/ubuntu-source-neutron-l3-agent:yoga",
+          "status": "Up 11 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "neutron_dhcp_agent",
+          "image": "openstack.kolla/ubuntu-source-neutron-dhcp-agent:yoga",
+          "status": "Up 11 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "neutron_openvswitch_agent",
+          "image": "openstack.kolla/ubuntu-source-neutron-openvswitch-agent:yoga",
+          "status": "Up 11 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "openvswitch_vswitchd",
+          "image": "openstack.kolla/ubuntu-source-openvswitch-vswitchd:yoga",
+          "status": "Up 11 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "openvswitch_db",
+          "image": "openstack.kolla/ubuntu-source-openvswitch-db-server:yoga",
+          "status": "Up 11 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_cadvisor",
+          "image": "openstack.kolla/ubuntu-source-prometheus-cadvisor:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_node_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-node-exporter:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_container_status_exporter",
+          "image": "rocky/container-status-exporter:v0.2.0",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "cron",
+          "image": "openstack.kolla/ubuntu-source-cron:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "kolla_toolbox",
+          "image": "openstack.kolla/ubuntu-source-kolla-toolbox:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "fluentd",
+          "image": "openstack.kolla/ubuntu-source-fluentd:yoga",
+          "status": "Up 4 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        }
+      ]
+    },
+    "10.211.112.11": {
+      "ip": "10.211.112.11",
+      "hostname": "hlc-yoga02-ctrl-network03",
+      "containers": [
+        {
+          "name": "neutron_metadata_agent",
+          "image": "openstack.kolla/ubuntu-source-neutron-metadata-agent:yoga",
+          "status": "Up 11 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "neutron_l3_agent",
+          "image": "openstack.kolla/ubuntu-source-neutron-l3-agent:yoga",
+          "status": "Up 11 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "neutron_dhcp_agent",
+          "image": "openstack.kolla/ubuntu-source-neutron-dhcp-agent:yoga",
+          "status": "Up 11 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "neutron_openvswitch_agent",
+          "image": "openstack.kolla/ubuntu-source-neutron-openvswitch-agent:yoga",
+          "status": "Up 11 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "openvswitch_vswitchd",
+          "image": "openstack.kolla/ubuntu-source-openvswitch-vswitchd:yoga",
+          "status": "Up 11 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "openvswitch_db",
+          "image": "openstack.kolla/ubuntu-source-openvswitch-db-server:yoga",
+          "status": "Up 11 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_cadvisor",
+          "image": "openstack.kolla/ubuntu-source-prometheus-cadvisor:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_node_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-node-exporter:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_container_status_exporter",
+          "image": "rocky/container-status-exporter:v0.2.0",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "cron",
+          "image": "openstack.kolla/ubuntu-source-cron:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "kolla_toolbox",
+          "image": "openstack.kolla/ubuntu-source-kolla-toolbox:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "fluentd",
+          "image": "openstack.kolla/ubuntu-source-fluentd:yoga",
+          "status": "Up 4 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        }
+      ]
+    },
+    "10.211.112.6": {
+      "ip": "10.211.112.6",
+      "hostname": "hlc-yoga02-ctrl01",
+      "containers": [
+        {
+          "name": "elasticsearch",
+          "image": "elasticsearch:7.14.2",
+          "status": "Up 10 days",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "elastalert_praeco",
+          "image": "praecoapp/praeco:1.8.11",
+          "status": "Up 10 days",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "elastalert",
+          "image": "cloudlab/elastalert-server:20221220",
+          "status": "Up 10 days",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_server",
+          "image": "prom/prometheus:v2.53.5",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_container_status_exporter",
+          "image": "rocky/container-status-exporter:v0.2.0",
+          "status": "Up 2 years",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_blackbox_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-blackbox-exporter:yoga",
+          "status": "Up 2 years",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_cadvisor",
+          "image": "openstack.kolla/ubuntu-source-prometheus-cadvisor:yoga",
+          "status": "Up 2 years",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_node_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-node-exporter:yoga",
+          "status": "Up 2 years",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "cron",
+          "image": "openstack.kolla/ubuntu-source-cron:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "kolla_toolbox",
+          "image": "openstack.kolla/ubuntu-source-kolla-toolbox:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "fluentd",
+          "image": "openstack.kolla/ubuntu-source-fluentd:yoga",
+          "status": "Up 6 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "kibana",
+          "image": "kibana:7.14.2",
+          "status": "Up 4 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_elasticsearch_exporter",
+          "image": "prometheuscommunity/elasticsearch-exporter:v1.3.0",
+          "status": "Up 2 years",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        }
+      ]
+    },
+    "10.211.112.9": {
+      "ip": "10.211.112.9",
+      "hostname": "hlc-yoga02-ctrl02",
+      "containers": [
+        {
+          "name": "elasticsearch",
+          "image": "elasticsearch:7.14.2",
+          "status": "Up 10 days",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "elastalert_praeco",
+          "image": "praecoapp/praeco:1.8.11",
+          "status": "Up 10 days",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "elastalert",
+          "image": "cloudlab/elastalert-server:20221220",
+          "status": "Up 10 days",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_server",
+          "image": "prom/prometheus:v2.53.5",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_container_status_exporter",
+          "image": "rocky/container-status-exporter:v0.2.0",
+          "status": "Up 2 years",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_blackbox_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-blackbox-exporter:yoga",
+          "status": "Up 2 years",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_cadvisor",
+          "image": "openstack.kolla/ubuntu-source-prometheus-cadvisor:yoga",
+          "status": "Up 2 years",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_node_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-node-exporter:yoga",
+          "status": "Up 2 years",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "cron",
+          "image": "openstack.kolla/ubuntu-source-cron:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "kolla_toolbox",
+          "image": "openstack.kolla/ubuntu-source-kolla-toolbox:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "fluentd",
+          "image": "openstack.kolla/ubuntu-source-fluentd:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "kibana",
+          "image": "kibana:7.14.2",
+          "status": "Up 5 weeks",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_elasticsearch_exporter",
+          "image": "prometheuscommunity/elasticsearch-exporter:v1.3.0",
+          "status": "Up 2 years",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        }
+      ]
+    },
+    "10.211.112.12": {
+      "ip": "10.211.112.12",
+      "hostname": "hlc-yoga02-ctrl03",
+      "containers": [
+        {
+          "name": "elasticsearch",
+          "image": "elasticsearch:7.14.2",
+          "status": "Up 10 days",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "elastalert_praeco",
+          "image": "praecoapp/praeco:1.8.11",
+          "status": "Up 10 days",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "elastalert",
+          "image": "cloudlab/elastalert-server:20221220",
+          "status": "Up 10 days",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_server",
+          "image": "prom/prometheus:v2.53.5",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_container_status_exporter",
+          "image": "rocky/container-status-exporter:v0.2.0",
+          "status": "Up 2 years",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_blackbox_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-blackbox-exporter:yoga",
+          "status": "Up 2 years",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_cadvisor",
+          "image": "openstack.kolla/ubuntu-source-prometheus-cadvisor:yoga",
+          "status": "Up 2 years",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_node_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-node-exporter:yoga",
+          "status": "Up 2 years",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "cron",
+          "image": "openstack.kolla/ubuntu-source-cron:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "kolla_toolbox",
+          "image": "openstack.kolla/ubuntu-source-kolla-toolbox:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "fluentd",
+          "image": "openstack.kolla/ubuntu-source-fluentd:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "kibana",
+          "image": "kibana:7.14.2",
+          "status": "Up 3 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_elasticsearch_exporter",
+          "image": "prometheuscommunity/elasticsearch-exporter:v1.3.0",
+          "status": "Up 2 years",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        }
+      ]
+    },
+    "10.211.112.173": {
+      "ip": "10.211.112.173",
+      "hostname": "hlc-vtt-comp-10-211-112-173",
+      "containers": [
+        {
+          "name": "neutron_openvswitch_agent",
+          "image": "openstack.kolla/ubuntu-source-neutron-openvswitch-agent:yoga",
+          "status": "Up 8 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "openvswitch_vswitchd",
+          "image": "openstack.kolla/ubuntu-source-openvswitch-vswitchd:yoga",
+          "status": "Up 8 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "openvswitch_db",
+          "image": "openstack.kolla/ubuntu-source-openvswitch-db-server:yoga",
+          "status": "Up 8 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "nova_compute",
+          "image": "openstack.kolla/ubuntu-source-nova-compute:yoga",
+          "status": "Up 8 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "nova_libvirt",
+          "image": "openstack.kolla/ubuntu-source-nova-libvirt:yoga",
+          "status": "Up 8 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "nova_ssh",
+          "image": "openstack.kolla/ubuntu-source-nova-ssh:yoga",
+          "status": "Up 8 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "cinder_volume",
+          "image": "openstack.kolla/ubuntu-source-cinder-volume:yoga",
+          "status": "Up 8 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "multipathd",
+          "image": "openstack.kolla/ubuntu-source-multipathd:yoga",
+          "status": "Up 8 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_cadvisor",
+          "image": "openstack.kolla/ubuntu-source-prometheus-cadvisor:yoga",
+          "status": "Up 8 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_node_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-node-exporter:yoga",
+          "status": "Up 8 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_libvirt_exporter",
+          "image": "yoga/libvirt-exporter:v0.4.3",
+          "status": "Up 8 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_container_status_exporter",
+          "image": "rocky/container-status-exporter:v0.2.0",
+          "status": "Up 8 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "cron",
+          "image": "openstack.kolla/ubuntu-source-cron:yoga",
+          "status": "Up 8 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "kolla_toolbox",
+          "image": "openstack.kolla/ubuntu-source-kolla-toolbox:yoga",
+          "status": "Up 8 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "fluentd",
+          "image": "openstack.kolla/ubuntu-source-fluentd:yoga",
+          "status": "Up 8 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        }
+      ]
+    },
+    "10.211.114.40": {
+      "ip": "10.211.114.40",
+      "hostname": "hlc-vtcc-comp-10-211-114-40",
+      "containers": [
+        {
+          "name": "neutron_openvswitch_agent",
+          "image": "openstack.kolla/ubuntu-source-neutron-openvswitch-agent:yoga",
+          "status": "Up 12 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "openvswitch_vswitchd",
+          "image": "openstack.kolla/ubuntu-source-openvswitch-vswitchd:yoga",
+          "status": "Up 14 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "openvswitch_db",
+          "image": "openstack.kolla/ubuntu-source-openvswitch-db-server:yoga",
+          "status": "Up 14 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "nova_compute",
+          "image": "openstack.kolla/ubuntu-source-nova-compute:yoga",
+          "status": "Up 11 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "nova_libvirt",
+          "image": "openstack.kolla/ubuntu-source-nova-libvirt:yoga",
+          "status": "Up 14 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "nova_ssh",
+          "image": "openstack.kolla/ubuntu-source-nova-ssh:yoga",
+          "status": "Up 14 months (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "cinder_volume",
+          "image": "openstack.kolla/ubuntu-source-cinder-volume:yoga",
+          "status": "Up 2 weeks (healthy)",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_cadvisor",
+          "image": "openstack.kolla/ubuntu-source-prometheus-cadvisor:yoga",
+          "status": "Up 14 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_node_exporter",
+          "image": "openstack.kolla/ubuntu-source-prometheus-node-exporter:yoga",
+          "status": "Up 14 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_libvirt_exporter",
+          "image": "yoga/libvirt-exporter:v0.4.3",
+          "status": "Up 14 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "prometheus_container_status_exporter",
+          "image": "rocky/container-status-exporter:v0.2.0",
+          "status": "Up 14 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "cron",
+          "image": "openstack.kolla/ubuntu-source-cron:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "kolla_toolbox",
+          "image": "openstack.kolla/ubuntu-source-kolla-toolbox:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "fluentd",
+          "image": "openstack.kolla/ubuntu-source-fluentd:yoga",
+          "status": "Up 11 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        }
+      ]
+    },
+    "10.211.116.112": {
+      "ip": "10.211.116.112",
+      "hostname": "hlc-yoga02-cephmon-01",
+      "containers": [
+        {
+          "name": "ceph-c7040a9b-ab98-11ef-bfdf-192390cf6f31-crash-hlc-yoga02-cephmon-01",
+          "image": "ceph/ceph",
+          "status": "Up 23 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "ceph-c7040a9b-ab98-11ef-bfdf-192390cf6f31-mon-hlc-yoga02-cephmon-01",
+          "image": "ceph/ceph:v17",
+          "status": "Up 23 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        },
+        {
+          "name": "ceph-c7040a9b-ab98-11ef-bfdf-192390cf6f31-mgr-hlc-yoga02-cephmon-01-wbltkk",
+          "image": "ceph/ceph",
+          "status": "Up 23 months",
+          "running": true,
+          "healthy": true,
+          "unhealthy": false
+        }
+      ]
+    }
+  },
+  "cephPools": [
+    ".mgr",
+    ".rgw.root",
+    "default.rgw.log",
+    "default.rgw.control",
+    "default.rgw.meta",
+    "backups",
+    "images",
+    "volumes_hdd_01",
+    "volumes_ssd_01",
+    "volumes_hdd_02",
+    "volumes_ssd_02",
+    "vms",
+    "volumes_hdd_vtcc_01",
+    "volumes_ssd_vtcc_01",
+    "images_hla",
+    "images_02"
+  ]
+}

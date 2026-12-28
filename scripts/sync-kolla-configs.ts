@@ -1,8 +1,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { parseRuntimeInfo } from '../src/parsers/runtimeInfoParser';
 
 const ROOT = process.cwd();
 const args = process.argv.slice(2);
+const infoOnly = args.includes('--info-only');
 const inputFlagIdx = args.indexOf('--input');
 const inputArg = inputFlagIdx >= 0 ? args[inputFlagIdx + 1] : undefined;
 const KOLLA_ROOT = inputArg ? path.resolve(ROOT, inputArg) : path.join(ROOT, 'kolla');
@@ -11,20 +13,63 @@ const KOLLA_BASE = fs.existsSync(path.join(KOLLA_ROOT, 'localhost'))
   : KOLLA_ROOT;
 const OUT_DIR = path.join(ROOT, 'src', 'data', 'configs');
 
+fs.mkdirSync(OUT_DIR, { recursive: true });
+
+function findFirstExisting(candidates: string[]): string | null {
+  for (const p of candidates) {
+    if (fs.existsSync(p)) return p;
+  }
+  return null;
+}
+
+function syncRuntimeInfo(): boolean {
+  const infoSrc = findFirstExisting([
+    path.join(KOLLA_ROOT, 'Info.txt'),
+    path.join(KOLLA_BASE, 'Info.txt'),
+    path.join(KOLLA_ROOT, 'info.txt'),
+    path.join(KOLLA_BASE, 'info.txt'),
+  ]);
+  if (!infoSrc) return false;
+  const raw = fs.readFileSync(infoSrc, 'utf8');
+  const parsed = parseRuntimeInfo(raw);
+  fs.writeFileSync(
+    path.join(OUT_DIR, 'runtime-containers.json'),
+    JSON.stringify(parsed, null, 2),
+    'utf8'
+  );
+  const hostCount = Object.keys(parsed.hosts).length;
+  const containerCount = Object.values(parsed.hosts).reduce(
+    (sum, h) => sum + h.containers.length,
+    0
+  );
+  console.log(
+    `Synced runtime-containers.json: ${hostCount} hosts, ${containerCount} containers, ${parsed.cephPools.length} Ceph pools.`
+  );
+  return true;
+}
+
+if (infoOnly) {
+  if (!syncRuntimeInfo()) {
+    console.error(`[sync-kolla] Info.txt not found under ${KOLLA_ROOT}`);
+    process.exit(1);
+  }
+  process.exit(0);
+}
+
 if (!fs.existsSync(KOLLA_BASE)) {
   console.error(`[sync-kolla] Input directory not found: ${KOLLA_ROOT}`);
   console.error('Usage: npm run sync-kolla -- --input <path-to-kolla-backup>');
+  console.error('   or: npm run sync-kolla -- --info-only [--input <path-containing-Info.txt>]');
   console.error('Expected files inside <path>/ (or <path>/localhost/):');
   console.error('  - root/inventory/multinode* (or inventory_openstack.txt)');
   console.error('  - etc/kolla/globals.yml');
   console.error('  - etc/kolla/config/cinder/<host-ip>/cinder.conf');
   console.error('  - etc/kolla/config/cinder/cinder-volume/ceph.conf');
   console.error('  - etc/kolla/config/nova/nova-compute.conf');
+  console.error('  - Info.txt (optional: docker ps -a & ceph osd pool ls per host)');
   console.error('NOTE: passwords.yml, *.keyring, and *.pem are NEVER read.');
   process.exit(1);
 }
-
-fs.mkdirSync(OUT_DIR, { recursive: true });
 
 function redactIniPasswords(raw: string): string {
   return raw
@@ -50,13 +95,6 @@ function redactYamlPasswords(raw: string): string {
       "$1'***'"
     )
     .replace(/^(\s*(?:fluentd_elasticsearch_password)\s*:\s*).+$/gim, '$1"***"');
-}
-
-function findFirstExisting(candidates: string[]): string | null {
-  for (const p of candidates) {
-    if (fs.existsSync(p)) return p;
-  }
-  return null;
 }
 
 // 1. Locate & sanitize OpenStack inventory
@@ -177,3 +215,6 @@ fs.writeFileSync(
 console.log(
   `Synced kolla configs: inventory (${invSanitized.split(/\r?\n/).length} lines), globals (${globalsSanitized.split(/\r?\n/).length} lines), ${Object.keys(cinderHosts).length} cinder hosts, ${monIps.length} ceph mons.`
 );
+
+// 6. Optional runtime Info.txt extraction
+syncRuntimeInfo();

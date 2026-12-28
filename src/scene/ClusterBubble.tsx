@@ -2,7 +2,12 @@ import { memo, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import type { ClusterGroup } from '../domain/types';
-import { NOOP_RAYCAST, UNIT_SPHERE_OUTER, UNIT_TORUS_RING } from './geometries';
+import {
+  NOOP_RAYCAST,
+  UNIT_ELECTRON_SPHERE,
+  UNIT_ORBIT_RING,
+  UNIT_SPHERE_OUTER,
+} from './geometries';
 import { getClusterLabelTexture, getGlowTexture } from './textures';
 
 interface ClusterBubbleProps {
@@ -24,7 +29,16 @@ export const ClusterBubble = memo(function ClusterBubble({
 }: ClusterBubbleProps) {
   const outerRef = useRef<THREE.Group>(null);
   const swarmRef = useRef<THREE.Points>(null);
-  const ringRef = useRef<THREE.Mesh>(null);
+  const orbitARef = useRef<THREE.Group>(null);
+  const orbitBRef = useRef<THREE.Group>(null);
+  const spinARef = useRef<THREE.Group>(null);
+  const spinBRef = useRef<THREE.Group>(null);
+
+  const phase = useMemo(() => {
+    let sum = 0;
+    for (let i = 0; i < group.id.length; i++) sum += group.id.charCodeAt(i);
+    return (sum % 628) / 100;
+  }, [group.id]);
 
   const glowTex = useMemo(() => getGlowTexture(), []);
   const color = useMemo(() => new THREE.Color(group.color), [group.color]);
@@ -60,8 +74,17 @@ export const ClusterBubble = memo(function ClusterBubble({
     if (swarmRef.current) {
       swarmRef.current.rotation.y = t * 0.28;
     }
-    if (ringRef.current) {
-      ringRef.current.rotation.z = t * 0.32;
+    if (orbitARef.current) {
+      orbitARef.current.rotation.x = Math.PI * 0.36 + 0.12 * Math.sin(t * 0.32 + phase);
+    }
+    if (orbitBRef.current) {
+      orbitBRef.current.rotation.x = -Math.PI * 0.36 - 0.12 * Math.sin(t * 0.28 + phase);
+    }
+    if (spinARef.current) {
+      spinARef.current.rotation.z = t * (isFlowActor ? 2.1 : 1.05) + phase;
+    }
+    if (spinBRef.current) {
+      spinBRef.current.rotation.z = -t * (isFlowActor ? 1.8 : 0.85) + phase;
     }
     if (outerRef.current) {
       const cur = outerRef.current.scale.x;
@@ -126,20 +149,84 @@ export const ClusterBubble = memo(function ClusterBubble({
         />
       </mesh>
 
-      {/* Equatorial ring */}
-      <mesh
-        ref={ringRef}
-        geometry={UNIT_TORUS_RING}
-        scale={[group.radius * 1.08, group.radius * 1.08, group.radius * 1.08]}
-        rotation={[Math.PI * 0.48, 0, 0]}
-        raycast={NOOP_RAYCAST}
+      {/* Dual crossed atomic orbital tracks + orbiting electrons */}
+      <group
+        ref={orbitARef}
+        scale={[group.radius * 1.12, group.radius * 1.12, group.radius * 1.12]}
+        rotation={[Math.PI * 0.36, Math.PI * 0.14, 0]}
       >
-        <meshBasicMaterial
-          color={color}
-          transparent
-          opacity={isDimmed ? 0.12 : 0.58}
-        />
-      </mesh>
+        <mesh geometry={UNIT_ORBIT_RING} raycast={NOOP_RAYCAST}>
+          <meshBasicMaterial
+            color={color}
+            transparent
+            opacity={isDimmed ? 0.1 : isFlowActor ? 0.82 : 0.48}
+            depthWrite={false}
+          />
+        </mesh>
+        <group ref={spinARef}>
+          <mesh
+            geometry={UNIT_ELECTRON_SPHERE}
+            position={[1, 0, 0]}
+            scale={[0.72, 0.72, 0.72]}
+            raycast={NOOP_RAYCAST}
+          >
+            <meshBasicMaterial
+              color={isFlowActor ? '#ffffff' : color}
+              transparent
+              opacity={isDimmed ? 0.14 : 0.96}
+            />
+          </mesh>
+          <sprite position={[1, 0, 0]} scale={[0.38, 0.38, 1]} raycast={NOOP_RAYCAST}>
+            <spriteMaterial
+              map={glowTex}
+              color={isFlowActor ? '#ffffff' : color}
+              transparent
+              opacity={isDimmed ? 0.08 : isFlowActor ? 0.9 : 0.65}
+              blending={THREE.AdditiveBlending}
+              depthWrite={false}
+            />
+          </sprite>
+        </group>
+      </group>
+
+      <group
+        ref={orbitBRef}
+        scale={[group.radius * 1.24, group.radius * 1.24, group.radius * 1.24]}
+        rotation={[-Math.PI * 0.36, -Math.PI * 0.16, 0]}
+      >
+        <mesh geometry={UNIT_ORBIT_RING} raycast={NOOP_RAYCAST}>
+          <meshBasicMaterial
+            color={color}
+            transparent
+            opacity={isDimmed ? 0.1 : isFlowActor ? 0.78 : 0.42}
+            depthWrite={false}
+          />
+        </mesh>
+        <group ref={spinBRef}>
+          <mesh
+            geometry={UNIT_ELECTRON_SPHERE}
+            position={[1, 0, 0]}
+            scale={[0.68, 0.68, 0.68]}
+            raycast={NOOP_RAYCAST}
+          >
+            <meshBasicMaterial
+              color={isFlowActor ? '#ffffff' : '#e0f2fe'}
+              transparent
+              opacity={isDimmed ? 0.14 : 0.92}
+            />
+          </mesh>
+          <sprite position={[1, 0, 0]} scale={[0.34, 0.34, 1]} raycast={NOOP_RAYCAST}>
+            <spriteMaterial
+              map={glowTex}
+              color={color}
+              transparent
+              opacity={isDimmed ? 0.08 : isFlowActor ? 0.85 : 0.6}
+              blending={THREE.AdditiveBlending}
+              depthWrite={false}
+            />
+          </sprite>
+        </group>
+      </group>
 
       {/* Inner swarm rendered in ONE draw call via <points> */}
       <points ref={swarmRef} raycast={NOOP_RAYCAST}>

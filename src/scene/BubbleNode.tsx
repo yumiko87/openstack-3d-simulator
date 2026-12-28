@@ -4,10 +4,12 @@ import * as THREE from 'three';
 import type { TopologyNode } from '../domain/types';
 import {
   NOOP_RAYCAST,
+  UNIT_ELECTRON_SPHERE,
+  UNIT_ORBIT_RING,
+  UNIT_ORBIT_RING_HYBRID,
   UNIT_RIPPLE_RING,
   UNIT_SPHERE_CORE,
   UNIT_SPHERE_OUTER,
-  UNIT_TORUS_RING,
 } from './geometries';
 import { getGlowTexture, getNodeLabelTexture } from './textures';
 
@@ -33,8 +35,10 @@ export const BubbleNode = memo(function BubbleNode({
   onHover,
 }: BubbleNodeProps) {
   const groupRef = useRef<THREE.Group>(null);
-  const ringARef = useRef<THREE.Mesh>(null);
-  const ringBRef = useRef<THREE.Mesh>(null);
+  const orbitARef = useRef<THREE.Group>(null);
+  const orbitBRef = useRef<THREE.Group>(null);
+  const spinARef = useRef<THREE.Group>(null);
+  const spinBRef = useRef<THREE.Group>(null);
   const pulseRef = useRef<THREE.Mesh>(null);
 
   const glowTex = useMemo(() => getGlowTexture(), []);
@@ -88,13 +92,21 @@ export const BubbleNode = memo(function BubbleNode({
       }
     }
 
-    if (ringARef.current) {
-      ringARef.current.rotation.z = t * 0.65 + phase;
-      ringARef.current.rotation.x = Math.PI * 0.36;
+    if (orbitARef.current) {
+      orbitARef.current.rotation.x = Math.PI * 0.34 + 0.18 * Math.sin(t * 0.4 + phase);
+      orbitARef.current.rotation.y = Math.PI * 0.16;
     }
-    if (ringBRef.current) {
-      ringBRef.current.rotation.z = -t * 0.5 + phase;
-      ringBRef.current.rotation.y = Math.PI * 0.28;
+    if (orbitBRef.current) {
+      orbitBRef.current.rotation.x = -Math.PI * 0.34 - 0.18 * Math.sin(t * 0.36 + phase);
+      orbitBRef.current.rotation.y = -Math.PI * 0.18;
+    }
+    if (spinARef.current) {
+      const speedA = isFlowActor ? 3.2 : 1.75;
+      spinARef.current.rotation.z = t * speedA + phase;
+    }
+    if (spinBRef.current) {
+      const speedB = isFlowActor ? 2.6 : 1.35;
+      spinBRef.current.rotation.z = -t * speedB + phase;
     }
 
     if (pulseRef.current && (isFlowActor || isSelected)) {
@@ -173,33 +185,117 @@ export const BubbleNode = memo(function BubbleNode({
         />
       </mesh>
 
-      {/* Dual orbital rings for Hybrid multi-role nodes */}
-      {node.isHybrid && (
+      {/* Atomic orbital rings + orbiting electrons (all hero & hybrid nodes; 60 FPS shared geometries) */}
+      {(node.isHero || node.isHybrid) && (
         <>
-          <mesh
-            ref={ringARef}
-            geometry={UNIT_TORUS_RING}
+          <group
+            ref={orbitARef}
             scale={[node.radius * 1.28, node.radius * 1.28, node.radius * 1.28]}
-            raycast={NOOP_RAYCAST}
+            rotation={[Math.PI * 0.34, Math.PI * 0.16, 0]}
           >
-            <meshBasicMaterial
-              color={primaryColor}
-              transparent
-              opacity={isDimmed ? 0.14 : 0.9}
-            />
-          </mesh>
-          <mesh
-            ref={ringBRef}
-            geometry={UNIT_TORUS_RING}
-            scale={[node.radius * 1.48, node.radius * 1.48, node.radius * 1.48]}
-            raycast={NOOP_RAYCAST}
+            <mesh
+              geometry={node.isHybrid ? UNIT_ORBIT_RING_HYBRID : UNIT_ORBIT_RING}
+              raycast={NOOP_RAYCAST}
+            >
+              <meshBasicMaterial
+                color={primaryColor}
+                transparent
+                opacity={isDimmed ? 0.1 : isFlowActor || isSelected ? 0.92 : node.isHybrid ? 0.85 : 0.6}
+                depthWrite={false}
+              />
+            </mesh>
+            <group ref={spinARef}>
+              <mesh
+                geometry={UNIT_ELECTRON_SPHERE}
+                position={[1, 0, 0]}
+                raycast={NOOP_RAYCAST}
+              >
+                <meshBasicMaterial
+                  color={isFlowActor ? '#ffffff' : primaryColor}
+                  transparent
+                  opacity={isDimmed ? 0.14 : 1}
+                />
+              </mesh>
+              <sprite position={[1, 0, 0]} scale={[0.48, 0.48, 1]} raycast={NOOP_RAYCAST}>
+                <spriteMaterial
+                  map={glowTex}
+                  color={isFlowActor ? '#ffffff' : primaryColor}
+                  transparent
+                  opacity={isDimmed ? 0.08 : isFlowActor ? 0.95 : 0.72}
+                  blending={THREE.AdditiveBlending}
+                  depthWrite={false}
+                />
+              </sprite>
+              {node.isHybrid && (
+                <>
+                  <mesh
+                    geometry={UNIT_ELECTRON_SPHERE}
+                    position={[-1, 0, 0]}
+                    scale={[0.88, 0.88, 0.88]}
+                    raycast={NOOP_RAYCAST}
+                  >
+                    <meshBasicMaterial
+                      color="#f0f9ff"
+                      transparent
+                      opacity={isDimmed ? 0.14 : 0.96}
+                    />
+                  </mesh>
+                  <sprite position={[-1, 0, 0]} scale={[0.42, 0.42, 1]} raycast={NOOP_RAYCAST}>
+                    <spriteMaterial
+                      map={glowTex}
+                      color={primaryColor}
+                      transparent
+                      opacity={isDimmed ? 0.08 : 0.68}
+                      blending={THREE.AdditiveBlending}
+                      depthWrite={false}
+                    />
+                  </sprite>
+                </>
+              )}
+            </group>
+          </group>
+
+          <group
+            ref={orbitBRef}
+            scale={[node.radius * 1.46, node.radius * 1.46, node.radius * 1.46]}
+            rotation={[-Math.PI * 0.34, -Math.PI * 0.18, 0]}
           >
-            <meshBasicMaterial
-              color={secondaryColor}
-              transparent
-              opacity={isDimmed ? 0.14 : 0.92}
-            />
-          </mesh>
+            <mesh
+              geometry={node.isHybrid ? UNIT_ORBIT_RING_HYBRID : UNIT_ORBIT_RING}
+              raycast={NOOP_RAYCAST}
+            >
+              <meshBasicMaterial
+                color={node.isHybrid ? secondaryColor : primaryColor}
+                transparent
+                opacity={isDimmed ? 0.1 : isFlowActor || isSelected ? 0.9 : node.isHybrid ? 0.86 : 0.54}
+                depthWrite={false}
+              />
+            </mesh>
+            <group ref={spinBRef}>
+              <mesh
+                geometry={UNIT_ELECTRON_SPHERE}
+                position={[1, 0, 0]}
+                scale={[0.92, 0.92, 0.92]}
+                raycast={NOOP_RAYCAST}
+              >
+                <meshBasicMaterial
+                  color={isFlowActor ? '#ffffff' : node.isHybrid ? secondaryColor : '#e0f2fe'}
+                  transparent
+                  opacity={isDimmed ? 0.14 : 0.98}
+                />
+              </mesh>
+              <sprite position={[1, 0, 0]} scale={[0.46, 0.46, 1]} raycast={NOOP_RAYCAST}>
+                <spriteMaterial
+                  map={glowTex}
+                  color={node.isHybrid ? secondaryColor : primaryColor}
+                  transparent
+                  opacity={isDimmed ? 0.08 : isFlowActor ? 0.92 : 0.68}
+                  blending={THREE.AdditiveBlending}
+                  depthWrite={false}
+                />
+              </sprite>
+            </group>
+          </group>
         </>
       )}
 

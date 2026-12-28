@@ -3,6 +3,8 @@ import globalsRaw from './configs/globals.txt?raw';
 import inventoryCephRaw from './configs/inventory_ceph.txt?raw';
 import cinderRaw from './configs/cinder.txt?raw';
 import kollaBundle from './configs/kolla-cinder-hosts.json';
+import runtimeInfo from './configs/runtime-containers.json';
+import type { ParsedRuntimeInfo } from '../parsers/runtimeInfoParser';
 
 export interface KollaCephConf {
   fsid: string;
@@ -38,4 +40,5 @@ export const RAW_CONFIGS = {
   inventoryCeph: inventoryCephRaw,
   cinder: cinderRaw,
   kollaBundle: kollaBundle as KollaBundle,
+  runtimeInfo: runtimeInfo as ParsedRuntimeInfo,
 };

@@ -33,6 +33,20 @@ Optional Ceph inventory (`src/data/configs/inventory_ceph.txt`):
 10.211.116.114
 ```
 
+Optional runtime container truth (`<kolla-input>/Info.txt`):
+```text
+| neId: 10.211.112.6
+root@hlc-yoga02-ctrl01:~# docker ps -a
+CONTAINER ID   IMAGE   COMMAND   CREATED   STATUS   PORTS   NAMES
+...
+| neId: 10.211.116.112
+root@hlc-yoga02-cephmon-01:~# ceph osd pool ls
+images
+volumes_hdd_01
+...
+```
+Run `npx.cmd tsx scripts/sync-kolla-configs.ts --info-only` (or full sync when `Info.txt` exists) to extract a sanitized `src/data/configs/runtime-containers.json` with private registry prefixes stripped, real hostnames, running/unhealthy container statuses, and live Ceph pools. Delete raw `Info.txt` after extraction.
+
 ## Files Explicitly Forbidden (NEVER Read or Copy)
 - `etc/kolla/passwords.yml`
 - `**/*.keyring`

@@ -6,12 +6,14 @@ import { FLOW_DEFINITIONS } from '../src/domain/flowDefinitions';
 import { computeStepCameraFrame } from '../src/scene/positionResolver';
 
 const cfgDir = path.resolve(process.cwd(), 'src/data/configs');
+const runtimeInfo = JSON.parse(fs.readFileSync(path.join(cfgDir, 'runtime-containers.json'), 'utf8'));
 const bundle = {
   inventoryOpenStack: fs.readFileSync(path.join(cfgDir, 'inventory_openstack.txt'), 'utf8'),
   globals: fs.readFileSync(path.join(cfgDir, 'globals.txt'), 'utf8'),
   inventoryCeph: fs.readFileSync(path.join(cfgDir, 'inventory_ceph.txt'), 'utf8'),
   cinder: fs.readFileSync(path.join(cfgDir, 'cinder.txt'), 'utf8'),
   kollaBundle: JSON.parse(fs.readFileSync(path.join(cfgDir, 'kolla-cinder-hosts.json'), 'utf8')),
+  runtimeInfo,
 };
 
 // 1. Security check: zero unredacted secrets in src/data/configs/
@@ -44,6 +46,42 @@ assert.equal(graph.stats.byZone['san-director'], 2, 'san-director count');
 assert.equal(graph.stats.sanArrayCount, 12, '12 Hitachi SAN arrays expected');
 assert.equal(graph.stats.haClusterCount, 15, '15 HA compute clusters expected');
 assert.equal(graph.stats.hybridCount, 14, '14 hybrid Cinder nodes expected');
+
+// 3b. Verify runtime-containers.json truth & raw Info.txt removed
+assert.equal(
+  fs.existsSync(path.resolve(process.cwd(), 'kolla/Info.txt')),
+  false,
+  'SECURITY FAIL: kolla/Info.txt must be deleted after ingestion'
+);
+assert.equal(Object.keys(runtimeInfo.hosts).length, 15, '15 runtime hosts expected');
+assert.equal(runtimeInfo.cephPools.length, 16, '16 Ceph pools expected');
+const mon6 = graph.nodeMap['monitoring-10.211.112.6'];
+assert.ok(mon6, 'monitoring-10.211.112.6 exists');
+for (const svcName of ['elasticsearch', 'kibana', 'prometheus_server', 'elastalert']) {
+  assert.ok(
+    mon6.services.some((s) => s.name === svcName && s.enabled),
+    `Monitoring .6 must show active ${svcName}`
+  );
+}
+const net3 = graph.nodeMap['network-10.211.112.3'];
+const net8 = graph.nodeMap['network-10.211.112.8'];
+assert.ok(net3.services.some((s) => s.name === 'manila_share' && s.enabled), '.3 has manila_share');
+assert.ok(net3.services.some((s) => s.name === 'manila_data' && s.enabled), '.3 has manila_data');
+assert.equal(net8.services.some((s) => s.name === 'manila_share'), false, '.8 must NOT have manila_share');
+assert.ok(
+  graph.nodeMap['node-10.211.112.173'].services.some((s) => s.name === 'multipathd' && s.enabled),
+  '.173 SAN node must have multipathd'
+);
+assert.equal(
+  graph.nodeMap['node-10.211.114.40'].services.some((s) => s.name === 'multipathd'),
+  false,
+  '.40 Ceph node must NOT have multipathd'
+);
+const rmqNode = graph.nodeMap['cluster-10.211.112.2'];
+assert.ok(
+  rmqNode.services.some((s) => s.name.includes('rabbitmq') && s.name.includes('unhealthy')),
+  '.2 rabbitmq unhealthy warning preserved'
+);
 
 // 4. Verify exact user connection patterns for both sample clusters
 const hasEdge = (from: string, to: string, plane?: string) =>
@@ -121,4 +159,5 @@ console.log(
 );
 console.log(`Groups: ${graph.groups.length} | Edges: ${graph.edges.length} | Flows: ${FLOW_DEFINITIONS.length} | Camera frames checked: ${frameChecks}`);
 console.log('Sample clusters verified: CEPH03-VTCC & SAN01-VTT exact links OK.');
+console.log(`Runtime truth verified: ${Object.keys(runtimeInfo.hosts).length} hosts, ${runtimeInfo.cephPools.length} Ceph pools, kolla/Info.txt removed.`);
 console.log('Security check: 0 unredacted passwords.');
