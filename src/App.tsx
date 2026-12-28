@@ -265,15 +265,6 @@ export function App() {
           <span className="text-slate-300 font-medium truncate">
             OpenStack Yoga 3D Architecture Simulator
           </span>
-          <span className="text-slate-600" aria-hidden="true">·</span>
-          <a
-            href="https://github.com/yumiko87/openstack-3d-simulator/blob/main/LICENSE"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-cyan-300 transition-colors shrink-0"
-          >
-            MIT License
-          </a>
         </div>
         <div className="flex items-center gap-1.5 shrink-0">
           <span>Copyright &copy; 2026</span>
@@ -286,7 +277,14 @@ export function App() {
             yumiko87
           </a>
           <span className="text-slate-600" aria-hidden="true">·</span>
-          <span className="hidden sm:inline text-slate-400">Open Source (MIT)</span>
+          <a
+            href="https://github.com/yumiko87/openstack-3d-simulator/blob/main/LICENSE"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline hover:text-cyan-300 transition-colors"
+          >
+            MIT License
+          </a>
         </div>
       </footer>
     </div>
