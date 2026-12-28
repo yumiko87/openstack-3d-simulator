@@ -60,8 +60,9 @@ Run `npx.cmd tsx scripts/sync-kolla-configs.ts --info-only` (or full sync when `
 | `san_password = ...` / `fc_fabric_password = ...` | `***` |
 | `fluentd_elasticsearch_password: ...` | `"***"` |
 | `transport_url = rabbit://user:pass@host` | `rabbit://***:***@host` |
+| Private Docker registry in `Info.txt` (`10.x.x.x:8890/repo:tag`) | `repo:tag` (prefix stripped) |
 
 ## Hybrid Multi-Role Node Detection
-A host is automatically flagged as **`isHybrid: true`** (rendered with dual rotating orbital rings) when:
+A host is automatically flagged as **`isHybrid: true`** (rendered as an atomic nucleus with **2 bold crossed orbital rings** using `UNIT_ORBIT_RING_HYBRID` and **dual opposing electrons** on ring A) when:
 - Its IP belongs to `[storage]` (or has a directory under `etc/kolla/config/cinder/<ip>/cinder.conf`) **AND** belongs to a Compute HA zone under `[compute:children]`.
 - If the host also appears in `[cinder-backup]` or has `cinder-backup.conf`, it gets an additional `Backup` badge and links to the backup RBD pool.

@@ -2,9 +2,10 @@
 name: kolla-to-3d-topology
 description: >-
   Use this skill whenever a user provides a Kolla-Ansible deployment backup,
-  OpenStack inventory, globals.yml, Ceph inventory, or Cinder SAN/RBD configs
-  and asks to build, update, or simulate an interactive 3D bubble topology and
-  vendor-accurate operational flowchart app.
+  OpenStack inventory, globals.yml, Ceph inventory, Cinder SAN/RBD configs, or
+  runtime container dumps (Info.txt with docker ps -a / ceph osd pool ls) and
+  asks to build, update, or simulate an interactive 3D atomic-orbital topology
+  and vendor-accurate operational flowchart app.
 ---
 
 # Kolla-Ansible to 3D OpenStack Topology Skill
@@ -15,7 +16,8 @@ Build or update an interactive 3D bubble topology & vendor-verified flowchart si
 
 - **NEVER** read, print, commit, or bundle `passwords.yml`, `*.keyring`, `*.pem`, `*.key`, or `*.crt`.
 - Always redact `ansible_ssh_pass`, `ansible_become_pass`, `san_password`, `fc_fabric_password`, `fluentd_elasticsearch_password`, and RabbitMQ `transport_url` credentials to `***`.
-- Delete the raw `kolla/` directory (or ensure it is ignored by `.gitignore`) before committing or publishing.
+- Strip internal private Docker registry prefixes (`host:port/repo:tag` → `repo:tag`) when parsing `Info.txt` into `runtime-containers.json`.
+- Delete the raw `kolla/` directory and `kolla/Info.txt` (or ensure they are ignored by `.gitignore`) before committing or publishing.
 
 ## Step-by-Step Procedure
 
@@ -26,23 +28,30 @@ Build or update an interactive 3D bubble topology & vendor-verified flowchart si
    - Per-host Cinder configs (`etc/kolla/config/cinder/<host-ip>/cinder.conf`, optional `cinder-backup.conf`)
    - Non-secret `ceph.conf` and `nova-compute.conf`
    - Ceph host inventory (`inventory_ceph.txt` with `[cephmon]` and `[cephosd]`)
+   - *(Optional)* Runtime container dump (`Info.txt` containing `neId: <ip>`, `docker ps -a`, and `ceph osd pool ls`)
 
 2. **Ingest, sanitize, and verify with one command**
    Run the helper script [scripts/ingest-kolla.ts](./scripts/ingest-kolla.ts) from the project root:
    ```bash
+   # Full Kolla backup + optional Info.txt
    npx tsx .agents/skills/kolla-to-3d-topology/scripts/ingest-kolla.ts --input <path-to-kolla>
+
+   # Runtime-only refresh from Info.txt (optionally auto-delete raw Info.txt before verify)
+   npx tsx .agents/skills/kolla-to-3d-topology/scripts/ingest-kolla.ts --info-only --input <path-to-kolla> --clean-info
    ```
    *(On Windows PowerShell use `npx.cmd`.)*
    This script:
-   - Calls `scripts/sync-kolla-configs.ts --input <path>` to write sanitized outputs into `src/data/configs/`.
-   - Audits all files under `src/data/configs/` for unredacted secret patterns.
-   - Runs `scripts/verify-topology.ts` to assert exact node, HA cluster, Cinder, SAN array, flow, and camera frame integrity.
+   - Calls `scripts/sync-kolla-configs.ts` (with `--input <path>`, plus `--info-only` when specified) to write sanitized outputs into `src/data/configs/` (including `runtime-containers.json` when `Info.txt` is present).
+   - Removes raw `Info.txt` from the input directory before verification when `--clean-info` is passed.
+   - Audits all files under `src/data/configs/` for unredacted secret patterns and checks `runtime-containers.json` for leaked private registry `host:port/` prefixes.
+   - Runs `scripts/verify-topology.ts` to assert exact node, HA cluster, Cinder, SAN array, runtime container truth, live Ceph pools, flow, and camera frame integrity.
 
-3. **Adapt topology, layout, and flows (if cluster differs)**
+3. **Adapt topology, layout, atomic visuals, and flows (if cluster differs)**
    Consult [references/architecture-and-flows.md](./references/architecture-and-flows.md) to:
    - Map every `[storage]` Cinder host IP to its parent Compute HA zone (`HLC-YOGA02-*` or equivalent).
+   - Reconcile runtime container truth (`runtime-containers.json`) against stale `globals.yml` flags: promote actually-running Monitoring stacks (e.g., Elasticsearch 7.14, Kibana, Prometheus v2.53, ElastAlert), highlight host-unique services (e.g., `manila_share`/`manila_data` on specific network nodes), verify `multipathd` on SAN vs Ceph hybrid compute nodes, surface `(unhealthy)` container warnings (e.g., RabbitMQ), and populate live Ceph pools from `ceph osd pool ls`.
    - Model Ceph clusters (`Controller → Cinder → Compute HA`, `Cinder → Ceph`, `Compute HA → Ceph`) and FC SAN clusters (`Controller → Cinder → Compute HA`, `Cinder → SAN Switches`, `Cinder → SAN Array REST`, `SAN Switches → SAN Array FC`, `Compute HA → SAN Switches FC`, `Compute HA → SAN Array HBA`).
-   - Keep 3D performance at 60 FPS: use GPU canvas `<sprite>` labels (`src/scene/textures.ts`), batched `<lineSegments>` (`src/scene/ConnectionEdges.tsx`), `InstancedMesh` for worker bubbles, shared geometries (`src/scene/geometries.ts`), and `raycast={NOOP_RAYCAST}` on non-interactive decorations.
+   - Keep 3D performance at 60 FPS with atomic-orbital aesthetics: render hero/hybrid nodes as atomic nuclei with 2 crossed orbital rings & orbiting electrons (`UNIT_ORBIT_RING`, `UNIT_ORBIT_RING_HYBRID`, `UNIT_ELECTRON_SPHERE` in `src/scene/geometries.ts`, `BubbleNode.tsx`, `ClusterBubble.tsx`), GPU canvas `<sprite>` labels (`src/scene/textures.ts`), batched `<lineSegments>` (`src/scene/ConnectionEdges.tsx`), `<points>` cluster swarms, `InstancedMesh` for worker bubbles, `raycast={NOOP_RAYCAST}` on non-interactive decorations, and zero allocations/re-renders inside `useFrame`.
    - Verify flow step explanations against official **OpenStack**, **Ceph.io**, **Hitachi `HBSDFCDriver` REST API**, and **Brocade FOS Zone Manager** docs.
 
 4. **Build & smoke-test**

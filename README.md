@@ -13,8 +13,8 @@
 
 ## Tính năng nổi bật
 
-- **Mô hình toàn cụm ~600 nodes đọc động từ cấu hình:** `3` Cluster (`HAProxy / MariaDB Galera / RabbitMQ`), `3` Controller, `3` Network (`OVS / VLAN 2000:3000`), `3` Monitoring, `15` Cụm Compute HA (`550` nodes compute/storage), `14` node **Cinder lai (Hybrid)** có vòng đôi xoay nổi bật, `3` Ceph MON, `18` Ceph OSD, `2` Brocade SAN Directors và `12` tủ Hitachi VSP E590H.
-- **Tối ưu WebGL 60 FPS:** GPU Canvas Sprite labels (0 CSS `backdrop-filter` trong cảnh 3D), gom toàn bộ đường nối thành `<lineSegments>` theo từng mặt phẳng mạng, gom swarm cụm thành `<points>`, `InstancedMesh` cho hơn 550 worker nodes, Shared Geometries và tắt raycasting trên mọi vật thể trang trí.
+- **Mô hình toàn cụm ~600 nodes đọc động từ cấu hình & container runtime:** `3` Cluster (`HAProxy / MariaDB Galera / RabbitMQ`), `3` Controller (48 container gồm Keystone, Nova, Cinder, Octavia, Barbican, Manila, Senlin, Designate, Heat, Mistral), `3` Network (`OVS / VLAN 2000:3000`, `manila_share/data` riêng trên `.3`), `3` Monitoring (`Prometheus v2.53.5`, `Elasticsearch 7.14.2`, `Kibana 7.14.2`, `ElastAlert`), `15` Cụm Compute HA (`550` nodes compute/storage), `14` node **Cinder lai (Hybrid)**, `3` Ceph MON (`ceph:v17`, 16 pool thực tế), `18` Ceph OSD, `2` Brocade SAN Directors và `12` tủ Hitachi VSP E590H.
+- **Đồ họa hạt nhân nguyên tử & 60 FPS WebGL:** Mỗi node hero/hybrid và bong bóng cụm hiển thị như **hạt nhân nguyên tử với 2 vòng quỹ đạo chéo và electron phát sáng quay quanh** (node lai dùng vòng dày và 2 electron đối xứng). Giữ 60 FPS nhờ GPU Canvas Sprite labels (0 CSS `backdrop-filter` trong cảnh 3D), `<lineSegments>` gộp theo mặt phẳng mạng, `<points>` swarm cho cụm, `InstancedMesh` cho hơn 550 worker nodes, Shared Geometries (`UNIT_ORBIT_RING`, `UNIT_ORBIT_RING_HYBRID`, `UNIT_ELECTRON_SPHERE`) và `raycast={NOOP_RAYCAST}` trên vật thể trang trí.
 - **10 kịch bản Flow chuẩn tài liệu vendor** (dừng hẳn khi hoàn tất — không tự lặp):
   - **Ceph RBD:** *Tạo Volume*, *Khởi tạo VM (Nova Boot)*, *Cinder Backup (`10.211.113.229`)*, *Retype nội bộ Ceph (HDD ↔ SSD)*.
   - **Hitachi FC SAN + Brocade:** *Tạo LDEV & Gắn LUN (REST API + `nsallshow` + Auto-Zoning song song + `multipathd`)*, *Retype nội bộ SAN (`SAN01 → SAN02` qua Director dùng chung)*.
@@ -81,7 +81,7 @@ openstack-3d-simulator/
 │   └── verify-topology.ts                 # Kiểm tra 600 nodes, 15 HA, 10 flows, 75 camera frames & secrets
 ├── src/
 │   ├── data/configs/                      # Bản cấu hình đã sanitize (0 secret)
-│   ├── parsers/                           # Lớp 1: Pure TS parsers (inventory, globals, ceph, cinder, builder)
+│   ├── parsers/                           # Lớp 1: Pure TS parsers (inventory, globals, ceph, cinder, runtimeInfoParser, builder)
 │   ├── domain/                            # Lớp 2: Types, 6-tier 3D layout & 10 flow definitions
 │   ├── store/                             # Lớp 3: Zustand stores (topology & non-looping flow state)
 │   ├── scene/                             # Lớp 4: Three.js/R3F (GPU sprites, lineSegments, InstancedMesh, CameraRig)
@@ -132,14 +132,19 @@ npm run preview
 Chuẩn bị thư mục backup Kolla-Ansible ở **bên ngoài** git repo (ví dụ `../my-kolla-backup/`), sau đó chạy:
 
 ```bash
+# Nạp đầy đủ từ backup Kolla (tự động đọc kèm Info.txt nếu có)
 npm run sync-kolla -- --input ../my-kolla-backup
+
+# Hoặc chỉ cập nhật dữ liệu container thực tế từ Info.txt (docker ps -a & ceph osd pool ls)
+npx tsx scripts/sync-kolla-configs.ts --info-only --input ../my-kolla-backup
+
 npm run verify
 ```
 
 Script [sync-kolla-configs.ts](./scripts/sync-kolla-configs.ts) sẽ tự động:
 1. Bỏ qua hoàn toàn `passwords.yml`, `*.keyring`, `*.pem`, `*.key`.
-2. Redact toàn bộ mật khẩu SSH/sudo/SAN/Brocade/Elasticsearch/RabbitMQ thành `***`.
-3. Trích xuất cấu hình mạng, VIP, `ceph.conf`, `nova-compute.conf` và toàn bộ `cinder/<host-ip>/cinder.conf` vào `src/data/configs/`.
+2. Redact toàn bộ mật khẩu SSH/sudo/SAN/Brocade/Elasticsearch/RabbitMQ thành `***` và loại bỏ tiền tố Docker registry nội bộ (`host:port/`) trong `runtime-containers.json`.
+3. Trích xuất cấu hình mạng, VIP, `ceph.conf`, `nova-compute.conf`, toàn bộ `cinder/<host-ip>/cinder.conf` và trạng thái container/16 Ceph pool thực tế (nếu có `Info.txt`) vào `src/data/configs/`.
 
 ---
 
@@ -161,7 +166,11 @@ Copy-Item -Recurse .agents\skills\kolla-to-3d-topology $HOME\.gemini\config\skil
 
 ### 3. Chạy trực tiếp script pipeline từ skill
 ```bash
+# Full Kolla + optional Info.txt
 npx tsx .agents/skills/kolla-to-3d-topology/scripts/ingest-kolla.ts --input ../my-kolla-backup
+
+# Chỉ nạp lại Info.txt và tự xóa Info.txt thô sau khi trích xuất
+npx tsx .agents/skills/kolla-to-3d-topology/scripts/ingest-kolla.ts --info-only --input ../my-kolla-backup --clean-info
 ```
 
 ### 4. Prompt mẫu dùng với AI Agent

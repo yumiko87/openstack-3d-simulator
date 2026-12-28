@@ -1,7 +1,7 @@
 # 5-Layer Architecture, 3D Optimization & Vendor Flow Standards
 
 ## 1. Code Layering
-1. **`src/parsers/`** — Pure TypeScript (Node + browser safe): `inventoryParser.ts`, `globalsParser.ts`, `cephParser.ts`, `cinderParser.ts`, `topologyBuilder.ts`.
+1. **`src/parsers/`** — Pure TypeScript (Node + browser safe): `inventoryParser.ts`, `globalsParser.ts`, `cephParser.ts`, `cinderParser.ts`, `runtimeInfoParser.ts`, `topologyBuilder.ts`.
 2. **`src/domain/`** — Data models (`types.ts`), 6-tier layout anchors (`layoutEngine.ts`), and vendor-verified flows (`flowDefinitions.ts`).
 3. **`src/store/`** — Zustand stores: `useTopologyStore.ts` (`viewMode`, `clusterScope`, `expandedGroups`, `visiblePlanes`, `leftHudInsetPx`) and `useFlowStore.ts` (non-looping playback with `isCompleted` + mutable `flowAnimRef` outside React state).
 4. **`src/scene/`** — Three.js / React Three Fiber layer optimized for 60 FPS across 600+ nodes.
@@ -29,7 +29,12 @@
 - Batch all edges per `NetworkPlane` into `<lineSegments>` (`src/scene/ConnectionEdges.tsx`) instead of individual Line2 meshes.
 - Render collapsed cluster swarms as a single `<points>` per cluster instead of nested sphere meshes.
 - Render expanded worker nodes (500+) via `<instancedMesh>` (`src/scene/InstancedWorkerBubbles.tsx`).
-- Reuse singleton geometries from `src/scene/geometries.ts` and attach `raycast={NOOP_RAYCAST}` to halos, cores, rings, lines, and labels.
+- Reuse singleton geometries from `src/scene/geometries.ts` (`UNIT_ORBIT_RING`, `UNIT_ORBIT_RING_HYBRID`, `UNIT_ELECTRON_SPHERE`) and attach `raycast={NOOP_RAYCAST}` to halos, cores, orbital rings, electrons, lines, and labels.
+- **Atomic Nucleus + Orbiting Electrons (`BubbleNode.tsx`, `ClusterBubble.tsx`):**
+  - Render hero & hybrid nodes as glowing nuclei surrounded by **2 crossed orbital rings** with orbiting electron spheres + tiny additive glow sprites.
+  - Hybrid nodes use bold `UNIT_ORBIT_RING_HYBRID`, `secondaryColor` on ring B, and **2 opposing electrons** on ring A.
+  - Drive electron spin (opposite directions, speeding up when `isFlowActor`) and gentle orbital precession directly inside `useFrame` with **zero allocations and zero React re-renders**.
+  - Upgrade collapsed `ClusterBubble.tsx` rings to dual crossed atomic orbital tracks with orbiting electrons while keeping the inner member swarm as a single `<points>` draw call.
 - Dispose dynamically generated `THREE.BufferGeometry` objects on cleanup.
 - Cap canvas `dpr={[1, 1.5]}` and set `powerPreference: 'high-performance'`.
 
@@ -45,3 +50,10 @@
 - **Hitachi `HBSDFCDriver` (`hbsd_rest_api.py`)**: `POST /v1/objects/sessions` → `POST /v1/objects/ldevs` → poll `GET /v1/objects/jobs/{jobId}` → `POST /v1/objects/host-groups` (`HBSD-<host>-<wwn>`) → `POST /v1/objects/host-wwns` → `POST /v1/objects/luns` → `DELETE /v1/objects/sessions`. Storage-assisted migration applies only within the **same array**; cross-array retype requires host-assisted (`use_multipath_for_image_xfer=True`) or Nova `swap_volume`.
 - **Brocade FC Zone Manager**: `BrcdFCSanLookupService.get_device_mapping_from_network` (`nsallshow` WWPN discovery) → `BrcdFCZoneDriver.add_connection` (`zonecreate`, `cfgadd`, `cfgsave`, `cfgenable` via SSH `:22`).
 - **OpenStack Yoga Nova**: `LiveMigrationTask` (`pre_live_migration`, `virDomainMigrateToURI3` pre-copy, GARP, `post_live_migration`), `reboot` (`SOFT` ACPI 120s timeout / `HARD` fallback).
+
+## 6. Runtime Container Truth Reconciliation (`Info.txt` → `runtime-containers.json`)
+When operators provide `Info.txt` (captured `neId: <ip>`, `docker ps -a`, and `ceph osd pool ls`):
+1. **Parse & sanitize (`src/parsers/runtimeInfoParser.ts`):** Handle optional leading `| ` on `neId:`, extract real hostname, container `{ name, image, status, running, healthy, unhealthy }`, and live Ceph pools. Strip private Docker registry `host:port/` prefixes from image names before writing `src/data/configs/runtime-containers.json`.
+2. **Override stale `globals.yml` toggles:** If `docker ps` confirms containers are actively running (e.g., `elasticsearch:7.14.2`, `kibana:7.14.2`, `prometheus_server:v2.53.5`, `elastalert`, `elastalert_praeco` on Monitoring nodes despite `enable_*: "no"` in `globals.yml`), set them `enabled: true` and update role badges, zone subtitles, and monitoring flows accordingly.
+3. **Per-host role specialization:** Surface host-unique services (e.g., `manila_share` & `manila_data` only on `ctrl-network01`), confirm storage-stack differences (`multipathd` present on SAN compute `.173`, absent on Ceph compute `.40`), and preserve exact `(unhealthy)` container statuses (e.g., `rabbitmq (unhealthy)`) in specs/services/badges.
+4. **Live Ceph pools:** Attach all live pools from `ceph osd pool ls` (e.g., 16 pools including `images`, `images_hla`, `images_02`, `vms`, `backups`, `volumes_hdd/ssd_*`, `.mgr`, `.rgw.root`, `default.rgw.*`) to Ceph MON node specs and flow traces.
