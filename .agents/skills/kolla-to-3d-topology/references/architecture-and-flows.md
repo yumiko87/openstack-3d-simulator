@@ -26,21 +26,22 @@
 
 ## 3. 60 FPS WebGL Performance Rules
 - **NO** `<Html>` overlays with CSS `backdrop-filter: blur()` for node/cluster/zone/protocol labels. Use cached offscreen `<canvas>` GPU `<sprite>` textures in `src/scene/textures.ts`.
-- Batch all edges per `NetworkPlane` into `<lineSegments>` (`src/scene/ConnectionEdges.tsx`) instead of individual Line2 meshes.
+- Batch all edges per `NetworkPlane` into `<lineSegments>` (`src/scene/ConnectionEdges.tsx`, `SEGMENTS_PER_CURVE = 10`) instead of individual Line2 meshes.
 - Render collapsed cluster swarms as a single `<points>` per cluster instead of nested sphere meshes.
-- Render expanded worker nodes (500+) via `<instancedMesh>` (`src/scene/InstancedWorkerBubbles.tsx`).
+- Render expanded worker nodes (500+) via `<instancedMesh>` (`src/scene/InstancedWorkerBubbles.tsx`) using lightweight `meshLambertMaterial` (instead of PBR `meshStandardMaterial`).
 - Reuse singleton geometries from `src/scene/geometries.ts` (`UNIT_SPHERE_OUTER`, `UNIT_SPHERE_CORE`, `UNIT_SPHERE_WORKER`, `UNIT_SPHERE_WORKER_CORE`, `UNIT_ORBIT_RING`, `UNIT_ORBIT_RING_HYBRID`, `UNIT_ELECTRON_SPHERE`) and attach `raycast={NOOP_RAYCAST}` to halos, cores, orbital rings, electrons, lines, and labels.
 - **GPU-Instanced Atomic Nucleus + Orbiting Electrons (`AtomicOrbitsInstanced.tsx`, `BubbleNode.tsx`, `ClusterBubble.tsx`):**
   - Batch ALL orbital rings & orbiting electrons across hero nodes, hybrid nodes, and collapsed clusters into just **3 `<instancedMesh>` draw calls** (`normalRings`, `hybridRings`, `electrons`) driven by **1 single zero-allocation `useFrame` loop** (eliminating ~370 individual meshes/sprites and ~62 separate animation loops).
   - Hybrid nodes use bold `UNIT_ORBIT_RING_HYBRID`, `secondaryColor` on ring B, and **2 opposing electrons** on ring A.
   - Drive electron spin (opposite directions, speeding up when `isFlowActor`) and gentle orbital precession using hoisted scratch `Matrix4`/`Quaternion`/`Euler`/`Vector3`.
   - Keep hover state local (`hoveredRef` in `BubbleNode.tsx`/`ClusterBubble.tsx`, local `hoveredIdx` only for the single IP pill in `InstancedWorkerBubbles.tsx`) so pointer motion causes **zero** `SceneContent` re-renders.
-  - Keep lighting lightweight (ambient + hemisphere + directional; no per-pixel `pointLight` loops), cap `<Canvas dpr={[1, 1.25]}>`, reuse a single measurement canvas context at `scale=1.5` in `src/scene/textures.ts`, and tighten halo overdraw scales (`2.7x`/`2.6x`).
+  - Keep lighting lightweight (ambient + hemisphere + directional; no per-pixel `pointLight` loops), cap `<Canvas dpr={[1, 1.25]}>` with `powerPreference: 'high-performance'`, reuse a single measurement canvas context at `scale=1.5` in `src/scene/textures.ts`, and tighten halo overdraw scales (`2.7x`/`2.6x`).
 - Dispose dynamically generated `THREE.BufferGeometry` objects on cleanup.
-- Cap canvas `dpr={[1, 1.5]}` and set `powerPreference: 'high-performance'`.
 
-## 4. Dynamic Auto-Camera Centering Between Panels
-`computeStepCameraFrame()` in `src/scene/positionResolver.ts` computes:
+## 4. UI/UX, Release Standards & Dynamic Auto-Camera Centering
+- **In-scene collapse only:** Render a compact `⊖ Thu gọn <shortLabel> (<count>)` button right above each expanded cluster node in `TopologyCanvas.tsx`; omit redundant global floating collapse buttons from the HUD.
+- **Open-source web footer & metadata:** Include `<meta name="author">` and `<meta name="copyright">` in `index.html`, plus a slim non-overlapping semantic `<footer>` (`Copyright © <year> <author> · MIT License`) at the bottom of the outer flex layout in `src/App.tsx`.
+- **Dynamic Auto-Camera:** `computeStepCameraFrame()` in `src/scene/positionResolver.ts` computes:
 1. Bounding box (`THREE.Box3`) of every active node/group and curved hop midpoint in the current step.
 2. Usable horizontal canvas width subtracting the measured left annotation card width (`leftHudInsetPx` via `ResizeObserver`).
 3. Fit distance matching both full height (`vFov`) and usable width (`usableAspect`).
