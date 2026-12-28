@@ -11,17 +11,11 @@
 
 ---
 
-## Demo mô phỏng 3D
+## Demo
 
 <p align="center">
   <img src="./docs/demo.gif" alt="OpenStack Yoga 3D Architecture Simulator Demo" width="100%" />
 </p>
-
-<details>
-  <summary>Xem ảnh tĩnh toàn cảnh độ phân giải cao (1280×720)</summary>
-  <br />
-  <img src="./docs/topology-overview.png" alt="Toàn cảnh kiến trúc 3D hạt nhân nguyên tử" width="100%" />
-</details>
 
 ---
 
