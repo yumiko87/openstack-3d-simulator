@@ -11,17 +11,41 @@
 
 ---
 
+## Demo mô phỏng 3D
+
+<p align="center">
+  <img src="./docs/demo.gif" alt="OpenStack Yoga 3D Architecture Simulator Demo" width="100%" />
+</p>
+
+<details>
+  <summary>Xem ảnh tĩnh toàn cảnh độ phân giải cao (1280×720)</summary>
+  <br />
+  <img src="./docs/topology-overview.png" alt="Toàn cảnh kiến trúc 3D hạt nhân nguyên tử" width="100%" />
+</details>
+
+---
+
 ## Tính năng nổi bật
 
-- **Mô hình toàn cụm ~600 nodes đọc động từ cấu hình & container runtime:** `3` Cluster (`HAProxy / MariaDB Galera / RabbitMQ`), `3` Controller (48 container gồm Keystone, Nova, Cinder, Octavia, Barbican, Manila, Senlin, Designate, Heat, Mistral), `3` Network (`OVS / VLAN 2000:3000`, `manila_share/data` riêng trên `.3`), `3` Monitoring (`Prometheus v2.53.5`, `Elasticsearch 7.14.2`, `Kibana 7.14.2`, `ElastAlert`), `15` Cụm Compute HA (`550` nodes compute/storage), `14` node **Cinder lai (Hybrid)**, `3` Ceph MON (`ceph:v17`, 16 pool thực tế), `18` Ceph OSD, `2` Brocade SAN Directors và `12` tủ Hitachi VSP E590H.
-- **Đồ họa hạt nhân nguyên tử & 60 FPS WebGL:** Mỗi node hero/hybrid và bong bóng cụm hiển thị như **hạt nhân nguyên tử với 2 vòng quỹ đạo chéo và electron phát sáng quay quanh** (node lai dùng vòng dày và 2 electron đối xứng). Giữ 60 FPS nhờ GPU Canvas Sprite labels (0 CSS `backdrop-filter` trong cảnh 3D), `<lineSegments>` gộp theo mặt phẳng mạng, `<points>` swarm cho cụm, `InstancedMesh` cho hơn 550 worker nodes, Shared Geometries (`UNIT_ORBIT_RING`, `UNIT_ORBIT_RING_HYBRID`, `UNIT_ELECTRON_SPHERE`) và `raycast={NOOP_RAYCAST}` trên vật thể trang trí.
-- **10 kịch bản Flow chuẩn tài liệu vendor** (dừng hẳn khi hoàn tất — không tự lặp):
-  - **Ceph RBD:** *Tạo Volume*, *Khởi tạo VM (Nova Boot)*, *Cinder Backup (`10.211.113.229`)*, *Retype nội bộ Ceph (HDD ↔ SSD)*.
-  - **Hitachi FC SAN + Brocade:** *Tạo LDEV & Gắn LUN (REST API + `nsallshow` + Auto-Zoning song song + `multipathd`)*, *Retype nội bộ SAN (`SAN01 → SAN02` qua Director dùng chung)*.
-  - **Nova & Networking:** *Live Migrate VM (cùng Host Aggregate)*, *Reboot VM (`SOFT` / `HARD`)*, *Provider Network VLAN `2000:3000`*, *Monitoring & Fluentd*.
-- **Auto-Camera thông minh:** Tự động tính bounding box của các node & đường cong đang thực thi, zoom vừa khít **chiều ngang & chiều dọc** và **bù trừ theo chiều rộng thẻ chú thích trái** để mô hình luôn nằm chính giữa khoảng trống giữa 2 panel.
-- **Bộ lọc phạm vi 1-click & Tìm kiếm tức thì:** Chuyển nhanh giữa `Toàn cụm (15 HA)`, `Mẫu 2 cụm (VTCC + SAN01)`, `3 Cụm Ceph`, `5 SAN VTT`, `7 SAN VTN`, hoặc cô lập từng cụm HA; tìm theo IP/service/tên SAN để bay camera tới node.
-- **An toàn mã nguồn mở:** Mọi thông tin mật khẩu (`ansible_ssh_pass`, `ansible_become_pass`, `san_password`, `fc_fabric_password`, `fluentd_elasticsearch_password`, RabbitMQ `transport_url`) đều được mask thành `***`, **không** bao gồm `kolla/`, `passwords.yml`, `*.keyring` hay `*.pem`.
+### Kiến trúc toàn cụm (~600 nodes)
+- **Control & Hạ tầng lõi:** `3` Cluster (`HAProxy / MariaDB Galera / RabbitMQ`), `3` Controller (48 container), `3` Network (`OVS / VLAN 2000:3000`, `manila_share/data` riêng trên `.3`), `3` Monitoring (`Prometheus v2.53`, `ES 7.14`, `Kibana`, `ElastAlert`).
+- **Compute & Cinder:** `15` Cụm Compute HA (`550` nodes) và `14` node **Cinder lai (Hybrid)** (`.229`, `.40`, `.173`, ...).
+- **Storage Backend:** `3` Ceph MON (`.112–.114`, `ceph:v17`, 16 pool thực tế), `18` Ceph OSD (`.1–.18`), `2` Brocade SAN Directors (`.46`/`.49`) và `12` tủ Hitachi VSP E590H (`.52..74`).
+
+### Đồ họa hạt nhân nguyên tử (60 FPS)
+- **Mô hình trực quan:** Mỗi node hero/hybrid và bong bóng cụm hiển thị dạng **hạt nhân nguyên tử với 2 vòng quỹ đạo chéo và electron quay quanh** (node lai dùng vòng dày và 2 electron đối xứng).
+- **Tối ưu WebGL:** Gom toàn bộ quỹ đạo & electron vào **3 draw call `<instancedMesh>`** (`AtomicOrbitsInstanced.tsx`), hover cục bộ không re-render, nhãn GPU Sprite (`scale=1.5`), `<lineSegments>` và `InstancedMesh` cho 550+ worker.
+- **Auto-Camera thông minh:** Tự động căn giữa mô hình đang chạy vào khoảng trống giữa thẻ chú thích trái và bảng Flowchart phải.
+
+### 10 kịch bản Flow chuẩn vendor (dừng ở bước cuối)
+- **Ceph RBD:** *Tạo Volume*, *Khởi tạo VM (Nova Boot)*, *Cinder Backup (`.229`)*, *Retype nội bộ Ceph (HDD ↔ SSD)*.
+- **Hitachi FC SAN + Brocade:** *Tạo LDEV & Gắn LUN (REST API + `nsallshow` + Auto-Zoning + `multipathd`)*, *Retype nội bộ SAN (`SAN01 → SAN02`)*.
+- **Nova & Hệ thống:** *Live Migrate VM (cùng Host Aggregate)*, *Reboot VM (`SOFT` / `HARD`)*, *Provider Network VLAN `2000:3000`*, *Monitoring & Logging*.
+
+### Tương tác & Bảo mật MIT
+- **Lọc & tìm kiếm nhanh:** Chuyển 1-click giữa `Toàn cụm`, `Mẫu 2 cụm`, `3 Cụm Ceph`, `5 SAN VTT`, `7 SAN VTN`, hoặc cô lập từng cụm HA; tìm IP/service/tên SAN để bay camera tới node.
+- **Bung/thu gọn tại chỗ:** Click bong bóng cụm để bung chi tiết; nút `⊖ Thu gọn` đặt ngay phía trên cụm đang mở.
+- **An toàn mã nguồn mở:** Mask toàn bộ mật khẩu thành `***`, lược bỏ tiền tố Docker registry nội bộ, không chứa `kolla/`, `passwords.yml`, `*.keyring` hay `*.pem`.
 
 ---
 
@@ -29,18 +53,18 @@
 
 ```mermaid
 flowchart TD
-    Client["Client / Horizon / CLI"] --> ExtVIP["External VIP (10.211.115.252, TLS bond0.2021)"]
+    Client["Client / Horizon / CLI"] --> ExtVIP["External VIP (.252, TLS bond0.2021)"]
     ExtVIP --> Cluster["Cluster x3 (HAProxy · MariaDB Galera wsrep · RabbitMQ)"]
     Cluster --> Control["Controller x3 (Keystone · Nova · Cinder-API · Glance · Placement)"]
-    Cluster --> IntVIP["Internal VIP (10.13.3.252, bond0.2601)"]
+    Cluster --> IntVIP["Internal VIP (.252, bond0.2601)"]
     Control --> Net["Network x3 (OVS · L3 HA VRRP · DHCP · VLAN 2000:3000)"]
-    Control --> Mon["Monitoring x3 (Fluentd · Exporters)"]
+    Control --> Mon["Monitoring x3 (Prometheus v2.53 · ES 7.14 · Kibana · ElastAlert)"]
 
     subgraph CEPH_SIDE["Miền Ceph (3 Cụm HA · 88 nodes)"]
-        CinderCeph["Cinder Ceph: 10.211.113.229 (+Backup) & 10.211.114.40"]
+        CinderCeph["Cinder Ceph: .229 (+Backup) & .40"]
         CompCeph["Compute HA: CEPH01-VTT · CEPH02-VTT · CEPH03-VTCC"]
-        CephMon["External Ceph MON x3 (10.211.116.112-114)"]
-        CephOsd["External Ceph OSD x18 (10.211.116.1-18)"]
+        CephMon["External Ceph MON x3 (.112–.114)"]
+        CephOsd["External Ceph OSD x18 (.1–.18)"]
         CinderCeph --> CompCeph
         CinderCeph --> CephMon
         CinderCeph --> CephOsd
@@ -49,10 +73,10 @@ flowchart TD
     end
 
     subgraph SAN_SIDE["Miền Hitachi FC SAN (12 Cụm HA · 462 nodes)"]
-        CinderSan["12 Cinder SAN Nodes (vd: 10.211.112.173 cho SAN01)"]
+        CinderSan["12 Cinder SAN Nodes (vd: .173 cho SAN01)"]
         CompSan["12 Compute HA: SAN01-VTT..SAN05-VTT & SAN06-VTN..SAN12-VTN"]
         Brocade["Brocade SAN Switches (.46 & .49 · SSH :22 Zoning)"]
-        Hitachi["12 Hitachi VSP E590H Arrays (10.207.162.52..74 · REST :23451)"]
+        Hitachi["12 Hitachi VSP E590H Arrays (.52..74 · REST :23451)"]
         CinderSan --> CompSan
         CinderSan -. "SSH :22 / nsallshow" .-> Brocade
         CinderSan -. "REST :23451" .-> Hitachi
